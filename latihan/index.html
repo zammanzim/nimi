@@ -3,14 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta http-equiv="Expires" content="0" />
-    <title>QUIZ//LAB — Arena Latihan Soal Standalone</title>
-    <meta
-      name="description"
-      content="Arena latihan soal interaktif standalone terhubung ke bank soal ASAS Kelas XI — evaluasi instan, pembahasan lengkap, dan sinkronisasi progres otomatis."
-    />
+    <title>QUIZ//LAB — Private Vault</title>
     <meta name="theme-color" content="#090b10" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +21,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="./style.css?cb=1" />
+    <link rel="stylesheet" href="./style.css?cb=2" />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23090b10'/><path d='M56 14L24 56h24l-4 30 32-42H52z' fill='%23c8ff2e'/></svg>"
@@ -36,24 +33,47 @@
     <!-- TOP COMMAND DECK -->
     <header class="cmd-header" id="cmdHeader">
       <div class="cmd-inner">
-        <button type="button" class="brand-btn" id="brandHomeBtn" title="Kembali ke Daftar Mapel">
+        <button type="button" class="brand-btn" id="brandHomeBtn" title="Beranda Bank Soal Privat">
           <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
           <span class="brand-copy">
             <strong>QUIZ<span>//</span>LAB</strong>
-            <small id="headerClassLabel">MEMUAT KELAS…</small>
+            <small id="headerVaultStatus">PRIVATE VAULT • TERKUNCI</small>
           </span>
         </button>
 
         <div class="cmd-actions">
-          <button
-            type="button"
-            class="cmd-chip cmd-kisi-btn"
-            id="headerKisiBtn"
-            title="Buka Kisi-Kisi Materi"
-          >
-            <i class="fa-solid fa-book-atlas"></i>
-            <span>Kisi-Kisi</span>
-          </button>
+          <div class="unlocked-tools" id="unlockedTools" hidden>
+            <button
+              type="button"
+              class="cmd-chip cmd-manage-btn"
+              id="headerManageBtn"
+              title="Tambah / Import Paket Soal Privat"
+            >
+              <i class="fa-solid fa-plus"></i>
+              <span>Kelola Soal</span>
+            </button>
+
+            <button
+              type="button"
+              class="cmd-chip cmd-notes-btn"
+              id="headerNotesBtn"
+              title="Catatan & Ringkasan Materi"
+            >
+              <i class="fa-solid fa-book-atlas"></i>
+              <span>Catatan</span>
+            </button>
+
+            <button
+              type="button"
+              class="user-pill is-logged"
+              id="headerVaultBtn"
+              title="Pengaturan Password & Kunci Vault"
+            >
+              <span class="user-dot"></span>
+              <span class="user-pill-text">Unlocked</span>
+              <i class="fa-solid fa-lock-open" style="font-size: 0.72rem; opacity: 0.8"></i>
+            </button>
+          </div>
 
           <button
             type="button"
@@ -64,12 +84,6 @@
           >
             <i class="fa-solid fa-sun" id="themeToggleIcon"></i>
           </button>
-
-          <button type="button" class="user-pill" id="headerUserBtn" title="Akun & Kelas Siswa">
-            <span class="user-dot" id="headerUserDot"></span>
-            <span class="user-pill-text" id="headerUserText">Masuk Akun</span>
-            <i class="fa-solid fa-chevron-down" style="font-size: 0.68rem; opacity: 0.7"></i>
-          </button>
         </div>
       </div>
     </header>
@@ -79,23 +93,19 @@
       <div class="boot-skeleton">
         <div class="sk-line w-30"></div>
         <div class="sk-line w-60 lg"></div>
-        <div class="sk-grid">
-          <div class="sk-box"></div>
-          <div class="sk-box"></div>
-          <div class="sk-box"></div>
-        </div>
+        <div class="sk-box"></div>
       </div>
     </main>
 
     <!-- FOOTER -->
     <footer class="cmd-footer">
       <div class="cmd-footer-inner">
-        <span class="mono-tag"><span class="live-led"></span> SYNC // SUPABASE CLOUD</span>
-        <span>Arena Latihan Soal Standalone • Dibangun oleh Nizam</span>
+        <span class="mono-tag"><span class="live-led" id="footerLed"></span> PRIVATE CLOUD VAULT // NIZAM ONLY</span>
+        <span>Sinkronisasi Otomatis Laptop &amp; HP • Terisolasi Penuh</span>
       </div>
     </footer>
 
-    <!-- MODAL / DRAWER HOST (LOGIN, AKUN, & KISI-KISI) -->
+    <!-- SLIDE-OVER SHEET (KELOLA SOAL, CATATAN MATERI, & PENGATURAN VAULT) -->
     <div class="sheet-backdrop" id="sheetBackdrop" hidden>
       <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true"></div>
     </div>
@@ -103,6 +113,6 @@
     <!-- TOAST HOST -->
     <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-    <script type="module" src="./app.js?cb=1"></script>
+    <script type="module" src="./app.js?cb=2"></script>
   </body>
 </html>

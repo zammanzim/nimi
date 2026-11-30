@@ -237,6 +237,131 @@ a {
   flex-shrink: 0;
 }
 
+.unlocked-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- VAULT LOCK SCREEN (STANDALONE PASSWORD GATE) ---------- */
+.vault-gate-wrap {
+  max-width: 440px;
+  margin: 42px auto 0;
+}
+
+.vault-card {
+  position: relative;
+  border-radius: var(--rad-lg);
+  background: var(--bg-elev-1);
+  border: 1px solid var(--line-strong);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.vault-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--volt), var(--cyan));
+}
+
+.vault-emblem {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--rad-sm);
+  background: var(--volt-soft);
+  border: 1px solid var(--volt-border);
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  color: var(--cyan);
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .vault-emblem {
+  color: var(--volt);
+}
+
+.vault-card h1 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  margin: 6px 0 8px;
+}
+
+.vault-desc {
+  font-size: 0.86rem;
+  color: var(--txt-500);
+  margin-bottom: 18px;
+}
+
+.pw-field-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.pw-field-wrap .form-input {
+  height: 44px;
+  padding-right: 42px;
+  font-family: var(--font-mono);
+}
+
+.pw-eye-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: var(--txt-500);
+  display: grid;
+  place-items: center;
+}
+
+.pw-eye-btn:hover {
+  color: var(--txt-100);
+  background: var(--bg-elev-3);
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--txt-500);
+  margin-bottom: 6px;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 130px;
+  padding: 10px 12px;
+  border-radius: var(--rad-xs);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elev-2);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--txt-100);
+  resize: vertical;
+  outline: none;
+}
+
+.form-textarea:focus {
+  border-color: var(--cyan);
+}
+
 .cmd-chip {
   height: 36px;
   padding: 0 12px;
@@ -1661,24 +1786,30 @@ a {
   }
 }
 
-@media (max-width: 480px) {
-  .cmd-kisi-btn span {
+@media (max-width: 520px) {
+  .cmd-manage-btn span,
+  .cmd-notes-btn span {
     display: none;
   }
 
-  .cmd-kisi-btn {
+  .cmd-manage-btn,
+  .cmd-notes-btn {
     width: 36px;
     padding: 0;
     justify-content: center;
   }
 
   .user-pill {
-    max-width: 142px;
+    max-width: 122px;
     padding: 0 9px;
   }
 
   .q-card {
     padding: 18px 15px;
+  }
+
+  .vault-gate-wrap {
+    margin-top: 16px;
   }
 
   .cls-pick-grid {
