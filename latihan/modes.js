@@ -20,7 +20,7 @@ import {
   shuffleArray,
   toast,
   typesetMath,
-} from "./api.js?cb=3";
+} from "./api.js?cb=4";
 
 // ==========================================================================
 // 1. FLASHCARD 3D + ACTIVE RECALL SPACED LOOP

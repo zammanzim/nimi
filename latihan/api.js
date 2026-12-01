@@ -300,13 +300,13 @@ export async function apiGetPack(slug) {
   return data;
 }
 
-export function apiSyncProgress(
+export async function apiSyncProgress(
   pack,
   op,
   { idx = 0, answers = null, score = null, benar = null, total = null } = {}
 ) {
   const tok = VaultSession.getToken();
-  if (!tok || !pack) return Promise.resolve();
+  if (!tok || !pack) return;
   const prev = pack.progress || {};
   if (op === "draft") {
     pack.progress = { ...prev, draft_idx: idx, draft_answers: answers };
@@ -325,8 +325,8 @@ export function apiSyncProgress(
       best_total: isBest ? total : prev.best_total,
     };
   }
-  return supa
-    .rpc("quizlab_sync_progress", {
+  try {
+    await supa.rpc("quizlab_sync_progress", {
       p_token: tok,
       p_slug: pack.slug,
       p_op: op,
@@ -335,13 +335,15 @@ export function apiSyncProgress(
       p_score: score,
       p_benar: benar,
       p_total: total,
-    })
-    .catch(() => {});
+    });
+  } catch {
+    /* ignore network error */
+  }
 }
 
-export function apiSyncStudy(pack, patch = {}) {
+export async function apiSyncStudy(pack, patch = {}) {
   const tok = VaultSession.getToken();
-  if (!tok || !pack) return Promise.resolve();
+  if (!tok || !pack) return;
   const prev = pack.progress || {};
   const next = { ...prev };
   if (Array.isArray(patch.weak_ids)) next.weak_ids = patch.weak_ids;
@@ -360,21 +362,19 @@ export function apiSyncStudy(pack, patch = {}) {
   }
   pack.progress = next;
 
-  return supa
-    .rpc("quizlab_sync_study", {
+  try {
+    const { data } = await supa.rpc("quizlab_sync_study", {
       p_token: tok,
       p_slug: pack.slug,
       p_patch: patch,
-    })
-    .then(
-      ({ data }) => {
-        if (data && data.ok && data.progress) {
-          pack.progress = { ...(pack.progress || {}), ...data.progress };
-        }
-        return data;
-      },
-      () => {}
-    );
+    });
+    if (data && data.ok && data.progress) {
+      pack.progress = { ...(pack.progress || {}), ...data.progress };
+    }
+    return data;
+  } catch {
+    /* ignore network error */
+  }
 }
 
 export async function apiMutate(op, payload) {

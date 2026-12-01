@@ -24,7 +24,7 @@ import {
   toast,
   typesetMath,
   VaultSession,
-} from "./api.js?cb=3";
+} from "./api.js?cb=4";
 import {
   buildClozeNotesElement,
   mountBlitzMode,
@@ -32,7 +32,7 @@ import {
   mountFlashcardMode,
   mountRecallMode,
   mountSpeedMatchMode,
-} from "./modes.js?cb=3";
+} from "./modes.js?cb=4";
 
 const stageEl = document.getElementById("appStage");
 const sheetBackdrop = document.getElementById("sheetBackdrop");
@@ -395,7 +395,7 @@ async function enterUnlockedVault() {
     const urlMode = (sp.get("mode") || "").trim().toLowerCase();
 
     if (urlSlug && packs.some((p) => p.slug.toLowerCase() === urlSlug)) {
-      if (urlMode && ["quiz", "weak", "flash", "match", "recall", "blitz", "cloze"].includes(urlMode)) {
+      if (urlMode && ["quiz", "quiz_fresh", "weak", "flash", "flash_weak", "match", "recall", "blitz", "cloze"].includes(urlMode)) {
         await openPackMode(urlSlug, urlMode);
       } else {
         showPackCommandCenter(urlSlug);
@@ -913,6 +913,8 @@ async function openPackMode(slug, modeKey) {
     activeModeCleanup = mountBlitzMode({ stageEl, pack, questions, onExit: backToMenu });
   } else if (modeKey === "weak") {
     activeModeCleanup = launchQuizRunner({ pack, questions, filterWeakOnly: true, startFresh: true, onExit: backToMenu });
+  } else if (modeKey === "quiz_fresh") {
+    activeModeCleanup = launchQuizRunner({ pack, questions, filterWeakOnly: false, startFresh: true, onExit: backToMenu });
   } else {
     activeModeCleanup = launchQuizRunner({ pack, questions, filterWeakOnly: false, startFresh: false, onExit: backToMenu });
   }
@@ -965,11 +967,22 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
       pr.draft_answers.length === deck.length &&
       pr.draft_answers.some((a) => a !== null && a !== undefined)
     ) {
-      curIdx = Math.max(0, Math.min(pr.draft_idx || 0, deck.length - 1));
       answers = deck.map((_, i) => (pr.draft_answers[i] === undefined ? null : pr.draft_answers[i]));
+      let resumeIdx = Math.max(0, Math.min(pr.draft_idx || 0, deck.length - 1));
+      if (answers[resumeIdx] !== null && answers[resumeIdx] !== undefined) {
+        const firstUnanswered = answers.findIndex((a) => a === null || a === undefined);
+        if (firstUnanswered !== -1) {
+          resumeIdx = firstUnanswered;
+        } else {
+          resumeIdx = 0;
+          answers = new Array(deck.length).fill(null);
+          void apiSyncProgress(pack, "clear_draft");
+        }
+      }
+      curIdx = resumeIdx;
     }
   } else if (!filterWeakOnly && startFresh) {
-    apiSyncProgress(pack, "clear_draft");
+    void apiSyncProgress(pack, "clear_draft");
   }
 
   const isAnswered = () => answers[curIdx] !== null && answers[curIdx] !== undefined;
@@ -988,8 +1001,8 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
         if (isLast) showReport();
         else {
           curIdx++;
-          if (!filterWeakOnly) apiSyncProgress(pack, "draft", { idx: curIdx, answers });
           paintQuestion();
+          if (!filterWeakOnly) void apiSyncProgress(pack, "draft", { idx: curIdx, answers });
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
         return;
@@ -1053,8 +1066,8 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
           onClick: () => {
             lastAnsweredIdx = -1;
             curIdx = i;
-            if (!filterWeakOnly) apiSyncProgress(pack, "draft", { idx: curIdx, answers });
             paintQuestion();
+            if (!filterWeakOnly) void apiSyncProgress(pack, "draft", { idx: curIdx, answers });
             window.scrollTo({ top: 0, behavior: "smooth" });
           },
         },
@@ -1072,8 +1085,8 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
           if (isLast) showReport();
           else {
             curIdx++;
-            if (!filterWeakOnly) apiSyncProgress(pack, "draft", { idx: curIdx, answers });
             paintQuestion();
+            if (!filterWeakOnly) void apiSyncProgress(pack, "draft", { idx: curIdx, answers });
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
         },
@@ -1107,9 +1120,6 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
       lastAnsweredIdx = curIdx;
 
       const isOk = pickedIdx === q.answer;
-      recordWeakOutcome(pack, q.id, isOk, filterWeakOnly);
-      if (!filterWeakOnly) apiSyncProgress(pack, "draft", { idx: curIdx, answers });
-
       answeredBadge.textContent = `${answers.filter((a) => a !== null && a !== undefined).length}/${total} Dijawab`;
 
       optButtons.forEach((btn, bi) => {
@@ -1129,8 +1139,31 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
         matrixCells[curIdx].className = `m-cell ${isOk ? "ok" : "bad"}`;
       }
 
+      recordWeakOutcome(pack, q.id, isOk, filterWeakOnly);
+      if (!filterWeakOnly) void apiSyncProgress(pack, "draft", { idx: curIdx, answers });
+
       if (autoAdvance) startAutoCountdown(nextBtn, isLast);
     }
+
+    const resetRunBtn = h(
+      "button",
+      {
+        type: "button",
+        class: "pbtn pbtn-paper pbtn-sm",
+        title: "Ulangi latihan dari soal nomor 1",
+        onClick: () => {
+          stopTimer();
+          lastAnsweredIdx = -1;
+          curIdx = 0;
+          answers = new Array(deck.length).fill(null);
+          if (!filterWeakOnly) void apiSyncProgress(pack, "clear_draft");
+          paintQuestion();
+          toast("Diulang dari soal nomor 1!");
+        },
+      },
+      ic("fa-solid fa-rotate-left"),
+      "Ulang #1"
+    );
 
     stageEl._pickOption = pickOption;
     stageEl._triggerNext = () => nextBtn.click();
@@ -1162,7 +1195,7 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
             h("span", { class: `sticker ${filterWeakOnly ? "st-berry" : "st-cobalt"}` }, filterWeakOnly ? "DRILL PRIORITAS" : `SOAL ${curIdx + 1}/${total}`),
             answeredBadge
           ),
-          h("div", { style: { display: "flex", gap: "6px", alignItems: "center" } }, buildStarButton(pack, q.id), autoBtn),
+          h("div", { style: { display: "flex", gap: "6px", alignItems: "center", flexWrap: "wrap" } }, buildStarButton(pack, q.id), resetRunBtn, autoBtn),
           h("div", { class: "meter-bar" }, h("div", { class: "meter-fill", style: { width: `${((curIdx + 1) / total) * 100}%`, background: "var(--pop-cobalt)" } }))
         ),
         h(
@@ -1231,7 +1264,7 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
     const score = Math.round((benar / deck.length) * 100);
 
     if (!filterWeakOnly) {
-      apiSyncProgress(pack, "finish", { score, benar, total: deck.length });
+      void apiSyncProgress(pack, "finish", { score, benar, total: deck.length });
     }
 
     const r = 54;
@@ -1331,7 +1364,7 @@ function launchQuizRunner({ pack, questions, filterWeakOnly = false, startFresh 
                   class: "pbtn pbtn-tangerine",
                   onClick: () => {
                     cleanup();
-                    openPackMode(pack.slug, filterWeakOnly ? "weak" : "quiz");
+                    openPackMode(pack.slug, filterWeakOnly ? "weak" : "quiz_fresh");
                   },
                 },
                 ic("fa-solid fa-rotate-right"),
