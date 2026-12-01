@@ -67,16 +67,30 @@ CREATE TABLE IF NOT EXISTS quizlab_private.questions (
 );
 
 CREATE TABLE IF NOT EXISTS quizlab_private.progress (
-    pack_slug       TEXT PRIMARY KEY REFERENCES quizlab_private.packs(slug) ON UPDATE CASCADE,
-    draft_idx       INTEGER NOT NULL DEFAULT 0,
-    draft_answers   JSONB,
-    best_score      INTEGER,
-    best_benar      INTEGER,
-    best_total      INTEGER,
-    last_score      INTEGER,
-    attempts_count  INTEGER NOT NULL DEFAULT 0,
-    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    pack_slug          TEXT PRIMARY KEY REFERENCES quizlab_private.packs(slug) ON UPDATE CASCADE,
+    draft_idx          INTEGER NOT NULL DEFAULT 0,
+    draft_answers      JSONB,
+    best_score         INTEGER,
+    best_benar         INTEGER,
+    best_total         INTEGER,
+    last_score         INTEGER,
+    attempts_count     INTEGER NOT NULL DEFAULT 0,
+    weak_ids           JSONB NOT NULL DEFAULT '[]'::jsonb,
+    starred_ids        JSONB NOT NULL DEFAULT '[]'::jsonb,
+    flash_mastered_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+    match_best_ms      INTEGER,
+    blitz_best_streak  INTEGER NOT NULL DEFAULT 0,
+    recall_best_score  INTEGER,
+    updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE quizlab_private.progress
+  ADD COLUMN IF NOT EXISTS weak_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS starred_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS flash_mastered_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  ADD COLUMN IF NOT EXISTS match_best_ms INTEGER,
+  ADD COLUMN IF NOT EXISTS blitz_best_streak INTEGER NOT NULL DEFAULT 0,
+  ADD COLUMN IF NOT EXISTS recall_best_score INTEGER;
 
 -- Indeks performa query panas
 CREATE INDEX IF NOT EXISTS quizlab_auth_attempts_time_idx
@@ -98,6 +112,20 @@ ALTER TABLE quizlab_private.progress ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON ALL TABLES IN SCHEMA quizlab_private FROM PUBLIC;
 REVOKE ALL ON ALL SEQUENCES IN SCHEMA quizlab_private FROM PUBLIC;
+
+DO $$
+DECLARE
+  t text;
+BEGIN
+  FOREACH t IN ARRAY ARRAY['config','auth_attempts','sessions','packs','questions','progress']
+  LOOP
+    IF NOT EXISTS (
+      SELECT 1 FROM pg_policies WHERE schemaname = 'quizlab_private' AND tablename = t AND policyname = 'deny_direct_access'
+    ) THEN
+      EXECUTE format('CREATE POLICY deny_direct_access ON quizlab_private.%I FOR ALL USING (false) WITH CHECK (false)', t);
+    END IF;
+  END LOOP;
+END $$;
 
 -- ---------- 3. HELPER VALIDASI TOKEN INTERNAL ----------
 CREATE OR REPLACE FUNCTION quizlab_private.assert_session(p_token text)
@@ -321,6 +349,12 @@ BEGIN
                             'best_total', pr.best_total,
                             'last_score', pr.last_score,
                             'attempts_count', pr.attempts_count,
+                            'weak_ids', COALESCE(pr.weak_ids, '[]'::jsonb),
+                            'starred_ids', COALESCE(pr.starred_ids, '[]'::jsonb),
+                            'flash_mastered_ids', COALESCE(pr.flash_mastered_ids, '[]'::jsonb),
+                            'match_best_ms', pr.match_best_ms,
+                            'blitz_best_streak', COALESCE(pr.blitz_best_streak, 0),
+                            'recall_best_score', pr.recall_best_score,
                             'updated_at', pr.updated_at
                         )
                         FROM quizlab_private.progress pr
@@ -393,7 +427,14 @@ BEGIN
                 'best_benar', pr.best_benar,
                 'best_total', pr.best_total,
                 'last_score', pr.last_score,
-                'attempts_count', pr.attempts_count
+                'attempts_count', pr.attempts_count,
+                'weak_ids', COALESCE(pr.weak_ids, '[]'::jsonb),
+                'starred_ids', COALESCE(pr.starred_ids, '[]'::jsonb),
+                'flash_mastered_ids', COALESCE(pr.flash_mastered_ids, '[]'::jsonb),
+                'match_best_ms', pr.match_best_ms,
+                'blitz_best_streak', COALESCE(pr.blitz_best_streak, 0),
+                'recall_best_score', pr.recall_best_score,
+                'updated_at', pr.updated_at
             )
             FROM quizlab_private.progress pr
             WHERE lower(pr.pack_slug) = v_slug
@@ -493,6 +534,109 @@ $$;
 
 REVOKE ALL ON FUNCTION public.quizlab_sync_progress(text, text, text, integer, jsonb, integer, integer, integer) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.quizlab_sync_progress(text, text, text, integer, jsonb, integer, integer, integer) TO anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.quizlab_sync_study(
+    p_token text,
+    p_slug text,
+    p_patch jsonb DEFAULT '{}'::jsonb
+)
+RETURNS jsonb
+LANGUAGE plpgsql
+VOLATILE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+DECLARE
+    v_slug       text := lower(trim(COALESCE(p_slug, '')));
+    v_patch      jsonb := COALESCE(p_patch, '{}'::jsonb);
+    v_weak       jsonb;
+    v_starred    jsonb;
+    v_flash      jsonb;
+    v_match_ms   integer;
+    v_blitz      integer;
+    v_recall     integer;
+BEGIN
+    PERFORM quizlab_private.assert_session(p_token);
+
+    IF NOT EXISTS (SELECT 1 FROM quizlab_private.packs WHERE slug = v_slug AND is_active = true) THEN
+        RETURN jsonb_build_object('ok', false, 'error', 'Paket tidak ditemukan.');
+    END IF;
+
+    v_weak     := CASE WHEN v_patch ? 'weak_ids' AND jsonb_typeof(v_patch->'weak_ids') = 'array' THEN v_patch->'weak_ids' ELSE '[]'::jsonb END;
+    v_starred  := CASE WHEN v_patch ? 'starred_ids' AND jsonb_typeof(v_patch->'starred_ids') = 'array' THEN v_patch->'starred_ids' ELSE '[]'::jsonb END;
+    v_flash    := CASE WHEN v_patch ? 'flash_mastered_ids' AND jsonb_typeof(v_patch->'flash_mastered_ids') = 'array' THEN v_patch->'flash_mastered_ids' ELSE '[]'::jsonb END;
+    v_match_ms := CASE WHEN (v_patch ? 'match_best_ms') AND COALESCE(v_patch->>'match_best_ms', '') ~ '^[0-9]+$' THEN (v_patch->>'match_best_ms')::int ELSE NULL END;
+    v_blitz    := CASE WHEN (v_patch ? 'blitz_best_streak') AND COALESCE(v_patch->>'blitz_best_streak', '') ~ '^[0-9]+$' THEN (v_patch->>'blitz_best_streak')::int ELSE 0 END;
+    v_recall   := CASE WHEN (v_patch ? 'recall_best_score') AND COALESCE(v_patch->>'recall_best_score', '') ~ '^[0-9]+$' THEN (v_patch->>'recall_best_score')::int ELSE NULL END;
+
+    INSERT INTO quizlab_private.progress (
+        pack_slug, weak_ids, starred_ids, flash_mastered_ids,
+        match_best_ms, blitz_best_streak, recall_best_score, updated_at
+    )
+    VALUES (
+        v_slug, v_weak, v_starred, v_flash,
+        v_match_ms, v_blitz, v_recall, now()
+    )
+    ON CONFLICT (pack_slug) DO UPDATE SET
+        weak_ids = CASE
+            WHEN v_patch ? 'weak_ids' AND jsonb_typeof(v_patch->'weak_ids') = 'array'
+            THEN v_patch->'weak_ids'
+            ELSE quizlab_private.progress.weak_ids
+        END,
+        starred_ids = CASE
+            WHEN v_patch ? 'starred_ids' AND jsonb_typeof(v_patch->'starred_ids') = 'array'
+            THEN v_patch->'starred_ids'
+            ELSE quizlab_private.progress.starred_ids
+        END,
+        flash_mastered_ids = CASE
+            WHEN v_patch ? 'flash_mastered_ids' AND jsonb_typeof(v_patch->'flash_mastered_ids') = 'array'
+            THEN v_patch->'flash_mastered_ids'
+            ELSE quizlab_private.progress.flash_mastered_ids
+        END,
+        match_best_ms = CASE
+            WHEN v_match_ms IS NOT NULL THEN
+                CASE
+                    WHEN quizlab_private.progress.match_best_ms IS NULL THEN v_match_ms
+                    ELSE LEAST(quizlab_private.progress.match_best_ms, v_match_ms)
+                END
+            ELSE quizlab_private.progress.match_best_ms
+        END,
+        blitz_best_streak = CASE
+            WHEN (v_patch ? 'blitz_best_streak') AND COALESCE(v_patch->>'blitz_best_streak', '') ~ '^[0-9]+$' THEN
+                GREATEST(COALESCE(quizlab_private.progress.blitz_best_streak, 0), v_blitz)
+            ELSE quizlab_private.progress.blitz_best_streak
+        END,
+        recall_best_score = CASE
+            WHEN v_recall IS NOT NULL THEN
+                CASE
+                    WHEN quizlab_private.progress.recall_best_score IS NULL THEN v_recall
+                    ELSE GREATEST(quizlab_private.progress.recall_best_score, v_recall)
+                END
+            ELSE quizlab_private.progress.recall_best_score
+        END,
+        updated_at = now();
+
+    RETURN jsonb_build_object(
+        'ok', true,
+        'progress', (
+            SELECT jsonb_build_object(
+                'weak_ids', COALESCE(pr.weak_ids, '[]'::jsonb),
+                'starred_ids', COALESCE(pr.starred_ids, '[]'::jsonb),
+                'flash_mastered_ids', COALESCE(pr.flash_mastered_ids, '[]'::jsonb),
+                'match_best_ms', pr.match_best_ms,
+                'blitz_best_streak', COALESCE(pr.blitz_best_streak, 0),
+                'recall_best_score', pr.recall_best_score,
+                'updated_at', pr.updated_at
+            )
+            FROM quizlab_private.progress pr
+            WHERE pr.pack_slug = v_slug
+        )
+    );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.quizlab_sync_study(text, text, jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.quizlab_sync_study(text, text, jsonb) TO anon, authenticated;
 
 -- ---------- 7. RPC PUBLIK BERTOKEN: KELOLA & IMPORT PAKET SOAL ----------
 CREATE OR REPLACE FUNCTION public.quizlab_mutate(
