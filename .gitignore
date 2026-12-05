@@ -3,9 +3,10 @@ node_modules
 .pnp
 .pnp.js
 
-# Build output
+# Build output & Cloudflare Wrangler
 dist
 dist-ssr
+.wrangler
 *.local
 
 # Editor & OS
