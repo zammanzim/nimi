@@ -14,7 +14,7 @@ export function MiniConsole() {
   const [entries, setEntries] = useState<Entry[]>([
     {
       id: 1,
-      out: 'nizam-shell ready. Klik chip perintah atau ketik "help" untuk eksplorasi.',
+      out: 'nizam-shell v3 ready. Klik chip di atas atau ketik "help".',
     },
   ]);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -44,11 +44,11 @@ export function MiniConsole() {
         break;
       case 'music':
         out =
-          'Berawal dari nekat beli piano 1 jutaan, latihan rutin harian sampai 2 tangan sinkron. Coba mainin Studio Piano di sebelah!';
+          'Berawal dari nekat beli piano 1 jutaan, latihan rutin tiap hari sampai dua tangan sinkron.';
         break;
       case 'easteregg':
         out =
-          'Commit legendaris di repo lokal: "asliasliasliasli" (terasmbun), "nilaifiz" (exam), "ctxmenu" & "swipe" (osistarpanone).';
+          'Commit asli di repo lokal: "asliasliasliasli" (terasmbun), "nilaifiz" (exam), "ctxmenu" & "swipe" (osistarpanone).';
         break;
       case 'tools':
         out = 'Membuka https://tools.nimi.my.id di tab baru...';
@@ -58,22 +58,20 @@ export function MiniConsole() {
         out = 'WA: +62 838-5108-8843 | Email: nizzcuy@gmail.com | IG & GitHub: @zammanzim';
         break;
       default:
-        out = `Perintah "${cmd}" tidak dikenal. Coba ketik "help".`;
+        out = `Perintah "${cmd}" tidak ditemukan. Coba ketik "help".`;
     }
 
     setEntries((prev) => [...prev, { id: Date.now(), cmd, out }]);
     setTimeout(() => {
-      if (scrollRef.current) {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-      }
+      if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }, 20);
   };
 
   return (
-    <div className="ed-card rounded-2xl overflow-hidden flex flex-col justify-between">
-      <div className="px-4 py-3 border-b border-white/[0.07] bg-zinc-950/60 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-mono-code text-zinc-400">
-          <TerminalIcon className="w-3.5 h-3.5 text-amber-400" />
+    <div className="bento-card rounded-2xl overflow-hidden flex flex-col justify-between">
+      <div className="px-4 py-3 border-b border-zinc-200 dark:border-white/[0.07] bento-subtle flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-xs font-mono-code text-zinc-600 dark:text-zinc-400">
+          <TerminalIcon className="w-3.5 h-3.5 text-amber-500" />
           <span>nizam@cipatat:~</span>
         </div>
 
@@ -82,7 +80,7 @@ export function MiniConsole() {
             <button
               key={c}
               onClick={() => exec(c)}
-              className="px-2 py-0.5 rounded-md bg-zinc-900 border border-white/[0.08] text-[11px] font-mono-code text-zinc-300 hover:border-amber-400/40 hover:text-amber-300 transition-colors cursor-pointer"
+              className="px-2 py-0.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-white/[0.08] text-[11px] font-mono-code text-zinc-700 dark:text-zinc-300 hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-300 transition-colors cursor-pointer"
             >
               {c}
             </button>
@@ -92,12 +90,12 @@ export function MiniConsole() {
 
       <div
         ref={scrollRef}
-        className="p-4 h-44 overflow-y-auto font-mono-code text-xs space-y-2.5 bg-zinc-950/40"
+        className="p-4 h-44 overflow-y-auto font-mono-code text-xs space-y-2.5 bg-zinc-950 text-zinc-300"
       >
         {entries.map((e) => (
           <div key={e.id} className="space-y-0.5">
             {e.cmd && (
-              <div className="text-zinc-200">
+              <div className="text-zinc-100">
                 <span className="text-amber-400">$</span> {e.cmd}
               </div>
             )}
@@ -112,7 +110,7 @@ export function MiniConsole() {
           exec(input);
           setInput('');
         }}
-        className="px-4 py-2.5 border-t border-white/[0.07] bg-zinc-950/80 flex items-center gap-2 font-mono-code text-xs"
+        className="px-4 py-2.5 border-t border-zinc-800 bg-zinc-950 flex items-center gap-2 font-mono-code text-xs"
       >
         <span className="text-amber-400">$</span>
         <input

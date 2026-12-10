@@ -5,7 +5,6 @@ interface KeyNote {
   note: string;
   freq: number;
   keyHint?: string;
-  isSharp?: boolean;
 }
 
 const WHITE_KEYS: KeyNote[] = [
@@ -20,11 +19,11 @@ const WHITE_KEYS: KeyNote[] = [
 ];
 
 const BLACK_KEYS: (KeyNote & { leftPct: number })[] = [
-  { note: 'C#4', freq: 277.18, isSharp: true, leftPct: 9.2 },
-  { note: 'D#4', freq: 311.13, isSharp: true, leftPct: 21.7 },
-  { note: 'F#4', freq: 369.99, isSharp: true, leftPct: 46.7 },
-  { note: 'G#4', freq: 415.3, isSharp: true, leftPct: 59.2 },
-  { note: 'A#4', freq: 466.16, isSharp: true, leftPct: 71.7 },
+  { note: 'C#4', freq: 277.18, leftPct: 9.2 },
+  { note: 'D#4', freq: 311.13, leftPct: 21.7 },
+  { note: 'F#4', freq: 369.99, leftPct: 46.7 },
+  { note: 'G#4', freq: 415.3, leftPct: 59.2 },
+  { note: 'A#4', freq: 466.16, leftPct: 71.7 },
 ];
 
 const CHORD_PRESETS = [
@@ -36,7 +35,7 @@ const CHORD_PRESETS = [
 
 const ALL_NOTES = [...WHITE_KEYS, ...BLACK_KEYS];
 
-export function StudioPiano() {
+export function StudioPiano({ compact = false }: { compact?: boolean }) {
   const ctxRef = useRef<AudioContext | null>(null);
   const [activeNotes, setActiveNotes] = useState<string[]>([]);
   const [lastLabel, setLastLabel] = useState<string>('READY');
@@ -79,7 +78,7 @@ export function StudioPiano() {
       osc1.stop(now + 1.4);
       osc2.stop(now + 1.4);
     } catch {
-      // ignore if audio context blocked
+      // ignore if audio autoplay blocked
     }
   }, []);
 
@@ -116,54 +115,53 @@ export function StudioPiano() {
         return;
       }
       const match = WHITE_KEYS.find((k) => k.keyHint?.toLowerCase() === e.key.toLowerCase());
-      if (match && !e.repeat) {
-        playSingle(match);
-      }
+      if (match && !e.repeat) playSingle(match);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [playSingle]);
 
   return (
-    <div className="ed-card rounded-2xl p-5 sm:p-6 space-y-5">
-      {/* Hardware Instrument Header Strip */}
+    <div className="bento-card rounded-2xl p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-amber-400" />
-            <span className="text-[11px] font-mono-code uppercase tracking-widest text-zinc-400">
-              NIMI-01 // ELECTRIC SYNTH
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
+            <span className="text-[11px] font-mono-code uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              NIMI-01 // STUDIO SYNTH
             </span>
           </div>
-          <h3 className="text-base sm:text-lg font-medium text-zinc-100 flex items-center gap-2">
-            <span>Studio Piano Sandbox</span>
-            <Volume2 className="w-4 h-4 text-zinc-500" />
+          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+            <span>Piano Sandbox</span>
+            <Volume2 className="w-4 h-4 text-zinc-400" />
           </h3>
         </div>
 
-        {/* Chord Presets + LED Display */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-zinc-950 border border-white/[0.08] rounded-xl p-1">
+          <div className="flex items-center gap-1 bento-subtle rounded-xl p-1">
             {CHORD_PRESETS.map((c) => (
               <button
                 key={c.name}
                 onClick={() => playChord(c)}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-mono-code text-zinc-300 hover:bg-zinc-800 hover:text-amber-300 active:scale-95 transition-all cursor-pointer"
+                className="px-2.5 py-1 rounded-lg text-[11px] font-mono-code text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 hover:text-amber-600 dark:hover:text-amber-300 active:scale-95 transition-all cursor-pointer"
               >
                 {c.name}
               </button>
             ))}
           </div>
 
-          <div className="px-3 py-1.5 rounded-xl bg-zinc-950 border border-white/[0.08] font-mono-code text-xs text-amber-400 min-w-[68px] text-center">
+          <div className="px-3 py-1.5 rounded-xl bg-zinc-900 text-amber-400 border border-zinc-800 font-mono-code text-xs min-w-[66px] text-center">
             {lastLabel}
           </div>
         </div>
       </div>
 
-      {/* Physical Matte Keyboard Bed */}
-      <div className="relative h-36 sm:h-40 select-none bg-zinc-950 p-2 rounded-xl border border-white/[0.08]">
-        {/* White Keys */}
+      {/* Physical Keyboard Bed */}
+      <div
+        className={`relative ${
+          compact ? 'h-28' : 'h-36 sm:h-40'
+        } select-none bg-zinc-950 p-2 rounded-xl border border-zinc-800`}
+      >
         <div className="grid grid-cols-8 gap-1.5 h-full">
           {WHITE_KEYS.map((k) => {
             const active = activeNotes.includes(k.note);
@@ -171,22 +169,23 @@ export function StudioPiano() {
               <button
                 key={k.note}
                 onMouseDown={() => playSingle(k)}
-                className={`h-full rounded-lg border flex flex-col items-center justify-end pb-2.5 transition-all duration-100 cursor-pointer ${
+                className={`h-full rounded-lg border flex flex-col items-center justify-end pb-2 transition-all duration-100 cursor-pointer ${
                   active
                     ? 'bg-amber-200 border-amber-300 text-zinc-950 translate-y-[2px]'
-                    : 'bg-zinc-200 hover:bg-zinc-100 border-zinc-300 text-zinc-800'
+                    : 'bg-zinc-100 hover:bg-white border-zinc-300 text-zinc-800'
                 }`}
               >
                 <span className="text-[10px] font-mono-code font-semibold">{k.note}</span>
-                <span className="text-[9px] font-mono-code text-zinc-500 hidden sm:inline">
-                  [{k.keyHint}]
-                </span>
+                {!compact && (
+                  <span className="text-[9px] font-mono-code text-zinc-500 hidden sm:inline">
+                    [{k.keyHint}]
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
 
-        {/* Black Sharp Keys Overlay */}
         {BLACK_KEYS.map((bk) => {
           const active = activeNotes.includes(bk.note);
           return (
@@ -200,7 +199,7 @@ export function StudioPiano() {
               className={`absolute top-2 w-[7.2%] h-[58%] rounded-b-lg border border-zinc-700 z-10 transition-all duration-100 cursor-pointer ${
                 active
                   ? 'bg-amber-500 border-amber-400 translate-y-[2px]'
-                  : 'bg-zinc-900 hover:bg-zinc-800 shadow-lg'
+                  : 'bg-zinc-900 hover:bg-zinc-800 shadow-md'
               }`}
               title={bk.note}
             />
@@ -209,8 +208,8 @@ export function StudioPiano() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code text-zinc-500">
-        <span>Klik tuts, pencet tombol chord di atas, atau tekan keyboard A–K.</span>
-        <span>Web Audio API • 0 KB audio assets</span>
+        <span>Klik tuts, pencet chord di atas, atau tekan tombol keyboard A–K.</span>
+        <span>Web Audio API</span>
       </div>
     </div>
   );

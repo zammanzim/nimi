@@ -1,22 +1,45 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-subtle: #f4f4f5;
+    --border: rgba(24, 24, 27, 0.1);
+    --border-strong: rgba(24, 24, 27, 0.22);
+    --dot: rgba(24, 24, 27, 0.08);
+    --text: #18181b;
+    --text-muted: #52525b;
+    --text-subtle: #71717a;
+  }
+
+  .dark {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-subtle: #18181c;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --dot: rgba(255, 255, 255, 0.06);
+    --text: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --text-subtle: #71717a;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color-scheme: dark;
   }
 
   body {
-    background-color: #09090b;
-    color: #f4f4f5;
+    background-color: var(--bg);
+    color: var(--text);
     min-height: 100vh;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 }
 
@@ -28,28 +51,31 @@
   font-family: var(--font-mono);
 }
 
-/* Zero-GPU Architectural Dot Grid + Subtle Top Warm Glow */
-.editorial-bg {
-  background-color: #09090b;
-  background-image:
-    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(245, 158, 11, 0.065), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 26px 26px;
+/* Zero-GPU Framed Architectural Dot Canvas */
+.hub-canvas {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Crisp Editorial Matte Surface */
-.ed-card {
-  background-color: #111114;
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.045);
+/* Crisp Framed Bento Card (works identically sharp in Dark & Light) */
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
-.ed-card-hover {
-  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+.bento-card-interactive {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 180ms ease, transform 180ms ease;
 }
-.ed-card-hover:hover {
-  border-color: rgba(255, 255, 255, 0.19);
-  background-color: #141418;
+.bento-card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.bento-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
 }
 
 ::-webkit-scrollbar {
@@ -57,12 +83,12 @@
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: rgba(113, 113, 122, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: rgba(113, 113, 122, 0.55);
 }

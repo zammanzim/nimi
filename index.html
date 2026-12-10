@@ -6,7 +6,7 @@
     <title>Nizam Fhamer Arafli — Web Developer, Hardware Tinkerer & Pianist</title>
     <meta
       name="description"
-      content="Catatan karya, eksperimen web, hardware, dan musik dari Nizam Fhamer Arafli (@zammanzim)."
+      content="Personal hub, portfolio, live dashboard, lab notes, and experiments by Nizam Fhamer Arafli (@zammanzim)."
     />
     <meta name="theme-color" content="#09090b" />
     <link
@@ -16,11 +16,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('nimi-theme');
+        if (saved === 'light') document.documentElement.classList.remove('dark');
+        else document.documentElement.classList.add('dark');
+      })();
+    </script>
   </head>
-  <body class="bg-[#09090b] text-zinc-100 antialiased selection:bg-zinc-200 selection:text-zinc-950">
+  <body class="antialiased selection:bg-amber-400/30">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
