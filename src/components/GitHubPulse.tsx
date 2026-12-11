@@ -12,14 +12,14 @@ interface RepoItem {
 const FALLBACK_REPOS: RepoItem[] = [
   {
     name: 'nimi',
-    description: 'Personal website v2 (nimi.my.id)',
+    description: 'Web personal Nizam F. Arafli (nimi.my.id)',
     language: 'TypeScript',
     html_url: 'https://github.com/zammanzim/nimi',
     stargazers_count: 1,
   },
   {
     name: 'nimi-tools',
-    description: '100% client-side utility tools (tools.nimi.my.id)',
+    description: 'Suite 6+ utility tools 100% lokal (tools.nimi.my.id)',
     language: 'TypeScript',
     html_url: 'https://github.com/zammanzim/nimi-tools',
     stargazers_count: 1,
@@ -50,19 +50,21 @@ export function GitHubPulse() {
   }, []);
 
   return (
-    <div className="v2-card rounded-2xl p-6 space-y-4">
+    <div className="gp-card rounded-[28px] p-6 space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 font-mono-code text-xs text-teal-600 dark:text-teal-400">
-          <GitBranch className="w-4 h-4" />
-          <span>// github_activity</span>
+        <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+          <span className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+            <GitBranch className="w-4 h-4" />
+          </span>
+          <span>Aktivitas GitHub Terbaru</span>
         </div>
         <a
           href="https://github.com/zammanzim"
           target="_blank"
           rel="noreferrer"
-          className="font-mono-code text-xs text-slate-500 hover:text-teal-500 dark:hover:text-teal-400 inline-flex items-center gap-1"
+          className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
         >
-          <span>{publicRepos ? `${publicRepos} public repos` : '@zammanzim'}</span>
+          <span>{publicRepos ? `${publicRepos} repos` : '@zammanzim'}</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>
@@ -74,22 +76,22 @@ export function GitHubPulse() {
             href={repo.html_url}
             target="_blank"
             rel="noreferrer"
-            className="v2-subtle rounded-xl p-3.5 hover:border-teal-500/50 transition-colors flex flex-col justify-between gap-2 group"
+            className="gp-soft rounded-2xl p-4 hover:border-indigo-400/50 transition-colors flex flex-col justify-between gap-2 group"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-code text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-teal-600 dark:group-hover:text-teal-400 truncate">
+              <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate">
                 {repo.name}
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">
-              {repo.description || 'Active repository di GitHub @zammanzim'}
+              {repo.description || 'Repository aktif di GitHub @zammanzim'}
             </p>
             <div className="flex items-center justify-between text-[11px] font-mono-code text-slate-500 pt-1">
               <span>{repo.language || 'Web'}</span>
               {repo.stargazers_count > 0 && (
                 <span className="inline-flex items-center gap-1">
-                  <Star className="w-3 h-3 text-teal-500" /> {repo.stargazers_count}
+                  <Star className="w-3 h-3 text-amber-500" /> {repo.stargazers_count}
                 </span>
               )}
             </div>

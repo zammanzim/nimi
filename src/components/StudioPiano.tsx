@@ -38,7 +38,7 @@ const ALL_NOTES = [...WHITE_KEYS, ...BLACK_KEYS];
 export function StudioPiano() {
   const ctxRef = useRef<AudioContext | null>(null);
   const [activeNotes, setActiveNotes] = useState<string[]>([]);
-  const [lastLabel, setLastLabel] = useState<string>('READY');
+  const [lastLabel, setLastLabel] = useState<string>('Siap dimainkan');
 
   const triggerTone = useCallback((freq: number, volume = 0.22) => {
     try {
@@ -78,14 +78,14 @@ export function StudioPiano() {
       osc1.stop(now + 1.35);
       osc2.stop(now + 1.35);
     } catch {
-      // ignore audio autoplay block
+      // ignore if audio autoplay blocked
     }
   }, []);
 
   const playSingle = useCallback(
     (item: KeyNote) => {
       triggerTone(item.freq, 0.24);
-      setLastLabel(item.note);
+      setLastLabel(`♪ ${item.note}`);
       setActiveNotes([item.note]);
       setTimeout(() => {
         setActiveNotes((prev) => prev.filter((n) => n !== item.note));
@@ -95,7 +95,7 @@ export function StudioPiano() {
   );
 
   const playChord = (preset: (typeof CHORD_PRESETS)[number]) => {
-    setLastLabel(preset.name);
+    setLastLabel(`♫ ${preset.name}`);
     setActiveNotes(preset.notes);
     preset.notes.forEach((n, idx) => {
       const found = ALL_NOTES.find((k) => k.note === n);
@@ -120,31 +120,36 @@ export function StudioPiano() {
   }, [playSingle]);
 
   return (
-    <div className="w-full space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-mono-code text-slate-500 dark:text-slate-400">
-          <Volume2 className="w-3.5 h-3.5 text-teal-400" />
-          <span>Coba mainin (klik / A–K):</span>
+    <div className="gp-card rounded-[28px] p-5 sm:p-6 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="font-hand text-base font-bold text-rose-500 dark:text-rose-400 leading-none">
+            iseng cobain pencet tutsnya ↓
+          </div>
+          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2 mt-1">
+            <span>Mini Studio Piano Nizam</span>
+            <Volume2 className="w-4 h-4 text-indigo-500" />
+          </h3>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {CHORD_PRESETS.map((c) => (
             <button
               key={c.name}
               onClick={() => playChord(c)}
-              className="px-2 py-1 rounded text-[10px] font-mono-code v2-subtle text-slate-700 dark:text-slate-300 hover:border-teal-400/60 hover:text-teal-500 dark:hover:text-teal-300 transition-colors cursor-pointer"
+              className="gp-btn px-3 py-1.5 rounded-xl text-xs font-bold gp-soft text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-300 cursor-pointer"
             >
               {c.name}
             </button>
           ))}
-          <span className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono-code text-teal-400 min-w-[52px] text-center">
+          <span className="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 text-xs font-bold min-w-[92px] text-center">
             {lastLabel}
           </span>
         </div>
       </div>
 
-      {/* Physical Matte Keyboard Bed */}
-      <div className="relative h-32 select-none bg-[#070a10] p-2 rounded-xl border border-slate-800">
+      {/* Cushioned Soft Keyboard Bed */}
+      <div className="relative h-36 sm:h-40 select-none bg-slate-100 dark:bg-slate-900/90 p-2.5 rounded-2xl border border-[var(--border)]">
         <div className="grid grid-cols-8 gap-1.5 h-full">
           {WHITE_KEYS.map((k) => {
             const active = activeNotes.includes(k.note);
@@ -152,13 +157,16 @@ export function StudioPiano() {
               <button
                 key={k.note}
                 onMouseDown={() => playSingle(k)}
-                className={`h-full rounded-md border flex flex-col items-center justify-end pb-2 transition-all duration-100 cursor-pointer ${
+                className={`h-full rounded-xl border flex flex-col items-center justify-end pb-2.5 transition-all duration-100 cursor-pointer ${
                   active
-                    ? 'bg-teal-300 border-teal-200 text-slate-950 translate-y-[2px]'
-                    : 'bg-slate-100 hover:bg-white border-slate-300 text-slate-800'
+                    ? 'bg-indigo-100 dark:bg-indigo-500/40 border-indigo-400 text-indigo-900 dark:text-white translate-y-[2px]'
+                    : 'bg-white dark:bg-slate-800 hover:bg-indigo-50/40 dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 border-b-[3px] border-b-slate-300 dark:border-b-slate-950 text-slate-700 dark:text-slate-200'
                 }`}
               >
-                <span className="text-[10px] font-mono-code font-bold">{k.note}</span>
+                <span className="text-[11px] font-bold">{k.note}</span>
+                <span className="text-[9px] font-mono-code text-slate-400 hidden sm:inline">
+                  {k.keyHint}
+                </span>
               </button>
             );
           })}
@@ -174,15 +182,20 @@ export function StudioPiano() {
                 playSingle(bk);
               }}
               style={{ left: `${bk.leftPct}%` }}
-              className={`absolute top-2 w-[7.2%] h-[58%] rounded-b-md border border-slate-700 z-10 transition-all duration-100 cursor-pointer ${
+              className={`absolute top-2.5 w-[7.2%] h-[56%] rounded-b-xl z-10 transition-all duration-100 cursor-pointer ${
                 active
-                  ? 'bg-teal-500 border-teal-300 translate-y-[2px]'
-                  : 'bg-slate-900 hover:bg-slate-800 shadow-md'
+                  ? 'bg-indigo-500 translate-y-[2px]'
+                  : 'bg-slate-800 dark:bg-slate-950 hover:bg-slate-700 shadow-md'
               }`}
               title={bk.note}
             />
           );
         })}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Bisa pakai klik mouse, sentuh layar HP, atau keyboard huruf A–K.</span>
+        <span className="font-mono-code text-[11px]">Web Audio Synth</span>
       </div>
     </div>
   );

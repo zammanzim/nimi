@@ -1,36 +1,28 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export type PageRoute = '/' | '/profile' | '/projects' | '/gallery' | '/contact';
-
-const VALID_ROUTES: PageRoute[] = ['/', '/profile', '/projects', '/gallery', '/contact'];
-
-function normalizePath(pathname: string): PageRoute {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  if (clean === '/profil' || clean === '/about') return '/profile';
-  if (clean === '/galeri' || clean === '/lab') return '/gallery';
-  if (clean === '/kontak') return '/contact';
-  return (VALID_ROUTES.includes(clean as PageRoute) ? clean : '/') as PageRoute;
-}
-
-export function useHubRouter() {
-  const [route, setRoute] = useState<PageRoute>(() => normalizePath(window.location.pathname));
+export function useSiteRoute() {
+  const [pathname, setPathname] = useState(() => window.location.pathname || '/');
 
   useEffect(() => {
     const onPop = () => {
-      setRoute(normalizePath(window.location.pathname));
+      setPathname(window.location.pathname || '/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  const navigate = useCallback((to: PageRoute) => {
+  const navigate = useCallback((to: string) => {
     if (window.location.pathname !== to) {
       window.history.pushState({}, '', to);
     }
-    setRoute(to);
+    setPathname(to);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  return { route, navigate };
+  const projectSlug = pathname.startsWith('/project/')
+    ? pathname.replace('/project/', '').replace(/\/+$/, '')
+    : null;
+
+  return { pathname, projectSlug, navigate };
 }

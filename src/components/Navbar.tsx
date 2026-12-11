@@ -1,106 +1,125 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, Moon, Sun, Wrench, X } from 'lucide-react';
-import type { PageRoute } from '../hooks/useHubRouter';
 
 interface NavbarProps {
-  route: PageRoute;
-  navigate: (to: PageRoute) => void;
+  activeSection: string;
+  isDetailPage: boolean;
+  onJumpSection: (id: string) => void;
+  onGoHome: () => void;
 }
 
-const LINKS: { path: PageRoute; label: string }[] = [
-  { path: '/', label: 'Home' },
-  { path: '/profile', label: 'Profile' },
-  { path: '/projects', label: 'Projects' },
-  { path: '/gallery', label: 'Gallery' },
-  { path: '/contact', label: 'Contact' },
+const SECTIONS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'showcase', label: 'Showcase' },
+  { id: 'contact', label: 'Contact' },
 ];
 
-export function Navbar({ route, navigate }: NavbarProps) {
+export function Navbar({
+  activeSection,
+  isDetailPage,
+  onJumpSection,
+  onGoHome,
+}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(() =>
-    typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : true
+    typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
   );
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 18);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const toggleTheme = () => {
     const next = !dark;
     setDark(next);
     if (next) {
       document.documentElement.classList.add('dark');
-      localStorage.setItem('nimi-theme', 'dark');
+      localStorage.setItem('nimi-theme-v3', 'dark');
     } else {
       document.documentElement.classList.remove('dark');
-      localStorage.setItem('nimi-theme', 'light');
+      localStorage.setItem('nimi-theme-v3', 'light');
     }
   };
 
-  const go = (to: PageRoute) => {
-    navigate(to);
+  const handleLink = (id: string) => {
     setMenuOpen(false);
+    onJumpSection(id);
   };
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[var(--bg)]/88 backdrop-blur-md border-b border-[var(--border)]">
+      <header
+        className={`sticky top-0 z-40 transition-all duration-200 ${
+          scrolled
+            ? 'bg-[var(--surface)]/88 backdrop-blur-md border-b border-[var(--border)] shadow-sm'
+            : 'bg-transparent border-b border-transparent'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          {/* Signature </nizam> Logo */}
+          {/* Gentle Brand */}
           <button
-            onClick={() => go('/')}
-            className="font-mono-code text-base font-bold tracking-wider text-teal-600 dark:text-teal-400 cursor-pointer"
+            onClick={onGoHome}
+            className="flex items-center gap-2.5 group cursor-pointer"
           >
-            &lt;/<span className="text-slate-700 dark:text-slate-300">nizam</span>&gt;
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+              n.
+            </span>
+            <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Nizam<span className="text-indigo-500">.</span>
+            </span>
           </button>
 
-          {/* Desktop Navigation Links (signature "> Link" hover/active) */}
+          {/* Desktop Section Nav with Smooth Active Underline (ekizr.com pattern) */}
           <nav className="hidden md:flex items-center gap-7">
-            {LINKS.map((link) => {
-              const active = route === link.path;
+            {SECTIONS.map((sec) => {
+              const active = !isDetailPage && activeSection === sec.id;
               return (
                 <button
-                  key={link.path}
-                  onClick={() => go(link.path)}
-                  className={`font-mono-code text-xs tracking-wider transition-colors cursor-pointer group ${
+                  key={sec.id}
+                  onClick={() => handleLink(sec.id)}
+                  className={`relative py-1 text-sm font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'text-teal-600 dark:text-teal-400 font-bold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-teal-600 dark:hover:text-teal-400'
+                      ? 'text-indigo-600 dark:text-indigo-400'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <span
-                    className={`mr-1 text-teal-500 transition-opacity ${
-                      active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                    }`}
-                  >
-                    &gt;
-                  </span>
-                  {link.label}
+                  {sec.label}
+                  {active && (
+                    <span className="absolute left-0 right-0 -bottom-1 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-sky-400" />
+                  )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Actions: Tools Subdomain Pill + Theme + Mobile Toggle */}
-          <div className="flex items-center gap-2.5">
+          {/* Right Pill Actions */}
+          <div className="flex items-center gap-2">
             <a
               href="https://tools.nimi.my.id"
-              className="inline-flex items-center gap-1.5 font-mono-code text-[11px] px-3 py-1.5 rounded-lg border border-teal-500/35 bg-teal-500/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500/20 transition-colors"
+              className="gp-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-400/25 hover:bg-indigo-100 dark:hover:bg-indigo-500/25"
             >
-              <Wrench className="w-3 h-3" />
-              <span>tools</span>
-              <ArrowUpRight className="w-3 h-3" />
+              <Wrench className="w-3.5 h-3.5" />
+              <span>Nimi Tools</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg v2-subtle text-slate-600 dark:text-slate-300 hover:border-teal-500/50 transition-colors cursor-pointer"
-              aria-label="Toggle Dark/Light Theme"
-              title="Ganti Dark / Light Mode"
+              className="gp-btn p-2 rounded-full gp-soft text-slate-600 dark:text-slate-300 cursor-pointer"
+              aria-label="Ganti Tema Light/Dark"
+              title={dark ? 'Pindah ke Light Mode' : 'Pindah ke Dark Mode'}
             >
-              {dark ? <Sun className="w-4 h-4 text-teal-400" /> : <Moon className="w-4 h-4" />}
+              {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-500" />}
             </button>
 
             <button
               onClick={() => setMenuOpen((v) => !v)}
-              className="md:hidden p-2 rounded-lg v2-subtle text-slate-700 dark:text-slate-200 cursor-pointer"
-              aria-label="Toggle Menu"
+              className="md:hidden p-2 rounded-full gp-soft text-slate-700 dark:text-slate-200 cursor-pointer"
+              aria-label="Menu"
             >
               {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -108,23 +127,22 @@ export function Navbar({ route, navigate }: NavbarProps) {
         </div>
       </header>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile Menu Sheet */}
       {menuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-16 z-30 bg-[var(--surface)] border-b border-[var(--border)] px-5 py-4 space-y-2 shadow-2xl">
-          {LINKS.map((link) => {
-            const active = route === link.path;
+        <div className="md:hidden fixed inset-x-4 top-20 z-40 gp-card rounded-3xl p-3 space-y-1 shadow-xl">
+          {SECTIONS.map((sec) => {
+            const active = !isDetailPage && activeSection === sec.id;
             return (
               <button
-                key={link.path}
-                onClick={() => go(link.path)}
-                className={`w-full text-left font-mono-code text-sm px-3 py-2.5 rounded-lg transition-colors cursor-pointer ${
+                key={sec.id}
+                onClick={() => handleLink(sec.id)}
+                className={`w-full text-left px-4 py-2.5 rounded-2xl text-sm font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400 font-bold border border-teal-500/25'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                    ? 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
                 }`}
               >
-                <span className="text-teal-500 mr-2">&gt;</span>
-                {link.label}
+                {sec.label}
               </button>
             );
           })}

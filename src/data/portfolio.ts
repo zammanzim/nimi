@@ -1,308 +1,309 @@
 export interface ProjectItem {
-  id: string;
+  slug: string;
   year: string;
   name: string;
-  role: string;
-  status: string;
-  featured?: boolean;
+  category: string;
+  tagline: string;
   summary: string;
-  details: string;
-  highlights: string[];
+  overview: string;
+  features: string[];
   stack: string[];
-  href?: string;
-  hrefLabel?: string;
-  previewType?: 'tools' | 'edge';
+  liveUrl?: string;
+  repoUrl?: string;
+  accentTint: string;
+  accentText: string;
+  coverKind: 'tools' | 'elearniz' | 'osis' | 'terasmbun' | 'wabot' | 'students';
 }
 
 export interface GalleryItem {
   src: string;
   file: string;
   caption: string;
-  title: string;
   desc: string;
   cat: 'code' | 'music' | 'tech' | 'random';
 }
 
+export interface LabNote {
+  id: string;
+  date: string;
+  tag: string;
+  readTime: string;
+  title: string;
+  excerpt: string;
+  paragraphs: string[];
+}
+
 export const TYPED_ROLES = [
-  'Web Developer',
-  'Hardware Tinkerer',
+  'Web Developer & Edge Builder',
+  'Hardware & Electronics Tinkerer',
   'Self-Taught Pianist',
-  'Problem Solver',
-  'Cloudflare & Edge Builder',
+  'SMK Tarpan 1 Cipatat • XI RPL',
 ];
 
-export const MARQUEE_SKILLS = [
-  'HTML5',
-  'CSS3',
-  'JavaScript',
-  'TypeScript',
-  'React',
-  'Tailwind CSS',
-  'Cloudflare Workers',
-  'SQLite / D1',
-  'Supabase',
-  'Node.js',
-  'PHP',
-  'MySQL',
-  'Git',
-  'ESP32 / Arduino',
-  'C++',
-  'Python',
-  'VS Code',
-  'Soldering',
+export const HERO_MOODS = [
+  { emoji: '✨', text: 'Ready to Build & Explore', pillBg: 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-400/25' },
+  { emoji: '🎹', text: 'Lagi ngulik chord piano', pillBg: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-400/25' },
+  { emoji: '🔧', text: 'Lagi oprek meja solder & ESP32', pillBg: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200/70 dark:border-amber-400/25' },
+  { emoji: '🧰', text: 'Nambahin fitur di tools.nimi.my.id', pillBg: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-400/25' },
 ];
 
-export const BIODATA_ROWS = [
-  { label: 'Nama Lengkap', value: 'Nizam Fhamer Arafli' },
-  { label: 'Tempat Lahir', value: 'Bandung Barat' },
-  { label: 'Tanggal Lahir', value: '13 July 2010' },
-  { label: 'Alamat', value: 'Kampung Sekip, Cipatat' },
-  { label: 'Sekolah', value: 'SMK Taruna Harapan 1 Cipatat' },
-  { label: 'Jurusan', value: 'XI - Rekayasa Perangkat Lunak (RPL)' },
-  { label: 'Cita-Cita', value: 'Programmer 💻 · Technician 🔧 · Musician 🎹' },
+export const BIODATA_PILLS = [
+  { label: 'Asal', value: 'Cipatat, Bandung Barat' },
+  { label: 'Lahir', value: '13 Juli 2010' },
+  { label: 'Sekolah', value: 'SMK Taruna Harapan 1 Cipatat (XI RPL)' },
+  { label: 'Minat', value: 'Web • Hardware • Piano' },
+];
+
+export const JOURNEY_STEPS = [
   {
-    label: 'Hobi',
-    value: 'Main piano, ngulik elektronik, bongkar barang rusak, ngoding web & tools',
+    year: '2026',
+    title: 'Ekosistem nimi.my.id + tools.nimi.my.id',
+    desc: 'Misahin web personal santai di domain utama dan ngerilis suite 6+ utility tools 100% lokal di subdomain sendiri.',
   },
-];
-
-export const PROFILE_SKILLS = [
-  { name: 'HTML / CSS / Tailwind', pct: 95 },
-  { name: 'JavaScript / TypeScript', pct: 90 },
-  { name: 'Cloudflare Workers & D1', pct: 88 },
-  { name: 'Hardware / Teknisi & Elektro', pct: 90 },
-  { name: 'Supabase / MySQL Database', pct: 84 },
-  { name: 'Git / Version Control', pct: 85 },
-  { name: 'ESP32 / Arduino C++', pct: 78 },
-  { name: 'PHP / Backend Basics', pct: 74 },
+  {
+    year: '2025',
+    title: 'Sistem Nyata Sekolah & UMKM',
+    desc: 'Bikin E-Learniz v3 di Cloudflare Workers, web PWA OSIS Tarpan One, sistem POS + monitor dapur Teras Mbun, dan WA-Bot kelas.',
+  },
+  {
+    year: '2024',
+    title: 'Awal Kenal Koding → Malah Kejauhan',
+    desc: 'Masuk SMK RPL dari nol, belajar otodidak tiap malam, lalu ngajak & nge-host portofolio 30+ teman sekelas di StudentsWeb.',
+  },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'nimi-tools',
+    slug: 'nimi-tools',
     year: '2026',
-    name: 'Nimi Tools',
-    role: 'Personal Utility Suite',
-    status: 'Live Subdomain',
-    featured: true,
-    previewType: 'tools',
+    name: 'Nimi Tools Suite',
+    category: 'Client-Side Utility Hub',
+    tagline: '6+ alat harian 100% jalan di browser tanpa iklan & tanpa beban server',
     summary:
-      'Koleksi tools harian buatan sendiri di subdomain tools.nimi.my.id — kirim file P2P, potong lagu, kompres gambar, olah PDF, sampai watermark KTP 100% di browser.',
-    details:
-      'Dibuat terpisah dari web personal supaya fokus jadi Swiss Army Knife harian yang bebas iklan, tanpa limit ukuran, dan file tidak pernah di-upload ke server mana pun.',
-    highlights: [
-      'NimiDrop: transfer file & teks instan HP ↔ Laptop lewat PIN 4 digit & QR',
-      'Audio Cutter dengan waveform interaktif, live preview, dan Smooth Fade',
-      'Bulk Image Converter (WebP/JPG/PNG) + download 1 klik jadi ZIP',
-      'PDF Merge/Split/Scan & Watermark KTP murni offline',
+      'Kumpulan utilitas pribadi di tools.nimi.my.id — transfer file P2P antar HP & laptop, potong audio, kompres gambar massal, olah PDF, sampai watermark KTP.',
+    overview:
+      'Dibuat karena capek sama web converter gratisan yang penuh iklan pop-up dan limit ukuran. Semua pemrosesan file di Nimi Tools jalan 100% lokal di perangkat pengguna pakai WebRTC, Web Audio API, Canvas, dan pdf-lib.',
+    features: [
+      'NimiDrop P2P: kirim file bebas ukuran & quick paste teks HP ↔ Laptop pakai kode 4 digit + QR.',
+      'Audio Cutter: visualisasi waveform, preview real-time, Smooth Fade In/Out, & export WAV.',
+      'Bulk Image Studio: ubah banyak gambar ke WebP/JPG/PNG sekaligus + download 1 klik jadi ZIP.',
+      'PDF Toolkit: gabung PDF, pisah rentang halaman, dan susun foto scan jadi satu PDF.',
+      'Watermark KTP Aman: stempel verifikasi menyilang 100% offline tanpa upload dokumen.',
+      'QR Code Studio (Link & Wi-Fi Auto-Connect) + WhatsApp Direct tanpa simpan kontak.',
     ],
-    stack: ['React 19', 'TypeScript', 'WebRTC', 'Web Audio API', 'pdf-lib'],
-    href: 'https://tools.nimi.my.id',
-    hrefLabel: 'tools.nimi.my.id',
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'WebRTC', 'Web Audio API', 'pdf-lib'],
+    liveUrl: 'https://tools.nimi.my.id',
+    repoUrl: 'https://github.com/zammanzim/nimi-tools',
+    accentTint: 'from-sky-50 to-indigo-50 dark:from-sky-500/15 dark:to-indigo-500/15',
+    accentText: 'text-indigo-700 dark:text-indigo-300',
+    coverKind: 'tools',
   },
   {
-    id: 'elearniz',
+    slug: 'e-learniz-v3',
     year: '2026',
     name: 'E-Learniz v3.0',
-    role: 'Edge Learning Platform',
-    status: 'Production LMS',
-    featured: true,
-    previewType: 'edge',
+    category: 'Edge Learning Platform',
+    tagline: 'Portal belajar, kisi-kisi, & kuis ringan berbasis Cloudflare Workers + D1',
     summary:
-      'Platform materi belajar, latihan soal, dan manajemen kelas yang terus gw improve setiap waktu di atas Cloudflare Workers & D1 SQLite.',
-    details:
-      'Berawal dari keresahan sama web belajar yang berat dan lambat. Dirombak berkali-kali dari draft → v2 → v3 agar akses materi, kuis, dan ganti kelas jalan dalam milidetik.',
-    highlights: [
-      'Multi-role akses (Siswa, Pengurus Kelas, Admin) + akun tamu read-only',
-      'Dynamic Class Switcher tanpa reload rumit',
-      'Database SQLite D1 di Cloudflare Edge dengan latensi super rendah',
+      'LMS modern yang dibangun ulang untuk kecepatan maksimal di jaringan edge — mendukung pindah kelas dinamis, kuis interaktif, dan rekap nilai otomatis.',
+    overview:
+      'E-Learniz terus gw kembangkan dari versi draft, v2, sampai v3 karena pengen platform belajar sekolah yang nggak lemot dan enak dibuka dari HP. Menggunakan Cloudflare Workers dan SQLite D1 agar respons tetap instan.',
+    features: [
+      'Multi-role akses: Siswa, Pengurus Kelas, Admin, dan mode tamu read-only.',
+      'Dynamic Class Switcher untuk berpindah ruang kelas tanpa ribet.',
+      'Bank materi, latihan soal interaktif, jadwal pelajaran, dan rekap skor otomatis.',
+      'Arsitektur ringan PWA yang hemat kuota dan responsif di berbagai ukuran layar.',
     ],
-    stack: ['Cloudflare Workers', 'D1 SQLite', 'REST API', 'PWA'],
-    href: 'https://e-learniz.my.id',
-    hrefLabel: 'e-learniz.my.id',
+    stack: ['Cloudflare Workers', 'SQLite D1', 'REST API', 'JavaScript', 'PWA'],
+    liveUrl: 'https://e-learniz.my.id',
+    accentTint: 'from-emerald-50 to-teal-50 dark:from-emerald-500/15 dark:to-teal-500/15',
+    accentText: 'text-emerald-700 dark:text-emerald-300',
+    coverKind: 'elearniz',
   },
   {
-    id: 'osistarpanone',
+    slug: 'osis-tarpan-one',
     year: '2026',
     name: 'OSIS Tarpan One',
-    role: 'Official School PWA',
-    status: 'Live Production',
+    category: 'Official School PWA',
+    tagline: 'Web portal resmi & PWA OSIS SMK Taruna Harapan 1 Cipatat',
     summary:
-      'Web portal resmi OSIS SMK Taruna Harapan 1 Cipatat: agenda, prestasi, struktur bidang, dan kotak aspirasi online siswa.',
-    details:
-      'Dirancang mobile-first sebagai Progressive Web App (bisa di-install di HP) dengan gestur swipe drawer, bottom sheet, dan context menu custom.',
-    highlights: [
-      'Installable PWA langsung dari browser HP tanpa Play Store',
-      'Gestur mobile: Swipe Drawer, Bottom Sheet, & Custom Context Menu',
-      'Kotak aspirasi siswa online terintegrasi',
+      'Pusat informasi agenda, struktur seksi bidang, arsip prestasi, dan kotak aspirasi siswa online yang bisa di-install langsung ke layar HP.',
+    overview:
+      'Mewujudkan pusat informasi dan aspirasi digital untuk seluruh siswa SMK Taruna Harapan 1 Cipatat. Dilengkapi interaksi mobile-first seperti swipe drawer, bottom sheet, dan panel manajemen internal pengurus OSIS.',
+    features: [
+      'Progressive Web App (PWA) yang bisa dipasang langsung di HP tanpa Play Store.',
+      'Navigasi mobile-first dengan swipe drawer, bottom sheet, & custom context menu.',
+      'Kotak aspirasi online, polling publik, arsip prestasi, dan galeri kegiatan.',
+      'Dashboard internal OSIS untuk absensi QR, keuangan kas, proker, dan dokumentasi.',
     ],
-    stack: ['PWA', 'Service Worker', 'Mobile Gestures'],
+    stack: ['PWA', 'Service Worker', 'Supabase', 'Cloudflare R2', 'Mobile UI'],
+    liveUrl: 'https://osistarpanone.my.id',
+    accentTint: 'from-rose-50 to-orange-50 dark:from-rose-500/15 dark:to-orange-500/15',
+    accentText: 'text-rose-700 dark:text-rose-300',
+    coverKind: 'osis',
   },
   {
-    id: 'terasmbun',
+    slug: 'teras-mbun-pos',
     year: '2026',
     name: 'Teras Mbun POS',
-    role: 'F&B Ordering & Kitchen Display',
-    status: 'Production POS',
+    category: 'F&B Ordering & KDS',
+    tagline: 'Self-ordering meja pelanggan terhubung ke layar antrean dapur live',
     summary:
-      'Sistem pesan makan mandiri oleh pelanggan yang langsung masuk ke monitor antrean dapur (KDS) dan dasbor kasir real-time.',
-    details:
-      'Menghubungkan self-ordering pelanggan dari meja makan langsung ke layar dapur dan panel kasir untuk kedai kuliner Teras Mbun.',
-    highlights: [
-      'Self-order pelanggan langsung dari HP tanpa install aplikasi',
-      'Kitchen Display Monitor real-time untuk bagian dapur',
-      'Manajemen menu, status bayar, dan rekap pesanan admin',
+      'Sistem pemesanan menu mandiri buat kedai kuliner Teras Mbun — pesanan tamu langsung muncul real-time di monitor dapur dan dasbor kasir.',
+    overview:
+      'Dibuat sebagai solusi nyata buat usaha kuliner agar alur pencatatan pesanan nggak keteteran saat ramai. Menghubungkan HP tamu, layar dapur (Kitchen Display), dan panel kasir dalam satu alur web ringan.',
+    features: [
+      'Self-order pelanggan lewat browser HP tanpa harus install aplikasi tambahan.',
+      'Kitchen Display System (KDS) untuk memantau urutan pesanan yang harus dimasak.',
+      'Panel Admin & Kasir buat atur menu, harga, status pembayaran, dan riwayat harian.',
+      'Antarmuka editorial kuliner hangat yang ramah dilihat pelanggan.',
     ],
-    stack: ['POS Engine', 'Live KDS', 'PWA'],
+    stack: ['JavaScript', 'Live KDS', 'POS State', 'PWA'],
+    accentTint: 'from-amber-50 to-yellow-50 dark:from-amber-500/15 dark:to-yellow-500/15',
+    accentText: 'text-amber-800 dark:text-amber-300',
+    coverKind: 'terasmbun',
   },
   {
-    id: 'community-bot',
+    slug: 'class-wa-bot',
     year: '2025',
-    name: 'StudentsWeb & Class WA-Bot',
-    role: 'Community Hosting & Bot',
-    status: '30+ Profiles',
+    name: 'Class WA-Bot & @nizamai',
+    category: 'Automation & AI Bot',
+    tagline: 'Bot WhatsApp multi-device kelas lengkap dengan asisten AI santai',
     summary:
-      'Hosting portofolio untuk 30+ teman sekelas jurusan RPL lengkap dengan Magic Pill router, ditambah bot WA kelas Baileys & @nizamai.',
-    details:
-      'Inisiatif bikin ekosistem portofolio bareng satu kelas plus bot otomatisasi WhatsApp jadwal kelas & pengingat PR terintegrasi Supabase.',
-    highlights: [
-      'Menampung 30+ web portofolio teman sekelas RPL',
-      'Bot WA Multi-Device (Baileys) buat jadwal kelas, PR, & stiker',
-      'Asisten @nizamai yang santai dan langsung to the point',
+      'Bot otomatisasi grup kelas pakai Baileys MD — punya pengingat jadwal & PR, pembuat stiker, sinkronisasi Supabase, dan asisten @nizamai.',
+    overview:
+      'Dibangun biar grup kelas nggak cuma rame stiker, tapi beneran membantu: bisa ngecek jadwal pelajaran, ngingetin tugas, bikin stiker instan, sampai tanya-jawab santai lewat persona @nizamai.',
+    features: [
+      'Persona AI @nizamai yang bahasanya santai, nggak kaku, dan langsung ke inti.',
+      'Pengingat jadwal pelajaran & daftar PR kelas otomatis.',
+      'Fitur hiburan grup: Brat sticker maker, lempar dadu, dan utilitas teks.',
+      'Terhubung ke Supabase untuk sinkronisasi data siswa dan catatan kelas.',
     ],
-    stack: ['Node.js', 'Baileys MD', 'Supabase', 'Static Edge'],
+    stack: ['Node.js', 'Baileys MD', 'Supabase', 'AI Integration'],
+    accentTint: 'from-violet-50 to-purple-50 dark:from-violet-500/15 dark:to-purple-500/15',
+    accentText: 'text-violet-700 dark:text-violet-300',
+    coverKind: 'wabot',
+  },
+  {
+    slug: 'studentsweb-ecosystem',
+    year: '2025',
+    name: 'StudentsWeb & Portal Ujian',
+    category: 'Community Ecosystem',
+    tagline: 'Hosting portofolio 30+ teman sekelas RPL & platform latihan ASTS',
+    summary:
+      'Inisiatif memfasilitasi 30+ teman sekelas punya web portofolio sendiri dengan navigasi Magic Pill, plus portal latihan soal tanpa login ribet.',
+    overview:
+      'Berawal dari keinginan supaya teman-teman satu jurusan RPL punya karya web nyata yang online di internet. Selain hosting 30+ profil, juga ditambah portal latihan ulangan dengan rekap skor otomatis ke cloud.',
+    features: [
+      'Menampung 30+ halaman portofolio unik teman sekelas RPL.',
+      'Floating "Magic Pill" router untuk melompat keliling profil teman satu angkatan.',
+      'Portal latihan soal ulangan tanpa login rumit (cukup pilih kelas & nama).',
+      'Rekap nilai dan kisi-kisi tersimpan otomatis di Supabase.',
+    ],
+    stack: ['Static Edge', 'Magic Pill Router', 'Supabase', 'Quiz Engine'],
+    accentTint: 'from-pink-50 to-fuchsia-50 dark:from-pink-500/15 dark:to-fuchsia-500/15',
+    accentText: 'text-pink-700 dark:text-pink-300',
+    coverKind: 'students',
   },
 ];
 
-// All 16 authentic photos & captions from studentsweb/zim/galeri.html
 export const GALLERY_ITEMS: GalleryItem[] = [
+  { src: '/img/code1.jpeg', file: 'code1.jpeg', caption: 'aku, vscode, dan firefox', desc: 'Coding session harian bareng VS Code dan Firefox.', cat: 'code' },
+  { src: '/img/code2.jpg', file: 'code2.jpg', caption: 'ngoding di temenin cucunguk', desc: 'Sesi ngulik proyek web tengah malam bareng tamu tak diundang.', cat: 'code' },
+  { src: '/img/code3.jpg', file: 'code3.jpg', caption: 'claudeai the best', desc: 'Debugging, eksperimen fitur baru, dan iterasi cepat.', cat: 'code' },
+  { src: '/img/music.jpeg', file: 'music.jpeg', caption: 'pyano', desc: 'Latihan harian sinkronisasi tangan kiri dan kanan.', cat: 'music' },
+  { src: '/img/music3.jpg', file: 'music3.jpg', caption: 'miaw piano', desc: 'Sesi latihan santai, earphone in, dunia luar off.', cat: 'music' },
+  { src: '/img/music2.jpeg', file: 'music2.jpeg', caption: 'bongkar pyano', desc: 'Bukan cuma dimainin—pianonya pun ikut dibongkar buat lihat dalemannya.', cat: 'music' },
+  { src: '/img/tech1.jpg', file: 'tech1.jpg', caption: 'bongkar laptop', desc: 'Teardown laptop, bersihin debu, cek thermal & jalur sirkuit.', cat: 'tech' },
+  { src: '/img/tech2.jpg', file: 'tech2.jpg', caption: 'nyoba microcontroller', desc: 'Rakit, uji rangkaian, benerin, ulangi.', cat: 'tech' },
+  { src: '/img/tech3.jpg', file: 'tech3.jpg', caption: 'bass booster cenah', desc: 'Eksperimen rangkaian audio & proyek elektronika DIY.', cat: 'tech' },
+  { src: '/img/tech4.jpg', file: 'tech4.jpg', caption: 'rakit speaker', desc: 'Nyolder modul power, ampli mini, dan komponen audio.', cat: 'tech' },
+  { src: '/img/tech5.jpg', file: 'tech5.jpg', caption: 'flash hape', desc: 'Flashing ROM, mode EDL, dan ngulik sistem smartphone.', cat: 'tech' },
+  { src: '/img/tech6.jpg', file: 'tech6.jpg', caption: 'benerin hp samwan', desc: 'Bantuin benerin perangkat keras dan software HP teman.', cat: 'tech' },
+  { src: '/img/tech7.jpg', file: 'tech7.jpg', caption: 'bongkar proyektor', desc: 'Sampai proyektor pun nggak selamat dari obeng.', cat: 'tech' },
+  { src: '/img/random4.jpg', file: 'random4.jpg', caption: 'miaw', desc: 'Momen random di luar layar koding.', cat: 'random' },
+  { src: '/img/random1.jpeg', file: 'random1.jpeg', caption: 'ukas hutaj uka', desc: 'Kadang yang random itu yang paling berkesan.', cat: 'random' },
+  { src: '/img/random3.jpg', file: 'random3.jpg', caption: 'miau', desc: 'Arsip momen random harian.', cat: 'random' },
+];
+
+export const TECH_TILES = [
+  { name: 'HTML5', abbr: 'H5', bg: 'bg-orange-50 dark:bg-orange-500/15', fg: 'text-orange-600 dark:text-orange-300' },
+  { name: 'CSS3', abbr: 'C3', bg: 'bg-sky-50 dark:bg-sky-500/15', fg: 'text-sky-600 dark:text-sky-300' },
+  { name: 'JavaScript', abbr: 'JS', bg: 'bg-amber-50 dark:bg-amber-500/15', fg: 'text-amber-600 dark:text-amber-300' },
+  { name: 'TypeScript', abbr: 'TS', bg: 'bg-blue-50 dark:bg-blue-500/15', fg: 'text-blue-600 dark:text-blue-300' },
+  { name: 'React', abbr: 'Re', bg: 'bg-cyan-50 dark:bg-cyan-500/15', fg: 'text-cyan-600 dark:text-cyan-300' },
+  { name: 'Tailwind', abbr: 'TW', bg: 'bg-teal-50 dark:bg-teal-500/15', fg: 'text-teal-600 dark:text-teal-300' },
+  { name: 'Vite', abbr: 'Vi', bg: 'bg-violet-50 dark:bg-violet-500/15', fg: 'text-violet-600 dark:text-violet-300' },
+  { name: 'Cloudflare', abbr: 'CF', bg: 'bg-orange-50 dark:bg-orange-500/15', fg: 'text-orange-600 dark:text-orange-300' },
+  { name: 'Supabase', abbr: 'SB', bg: 'bg-emerald-50 dark:bg-emerald-500/15', fg: 'text-emerald-600 dark:text-emerald-300' },
+  { name: 'Node.js', abbr: 'Nd', bg: 'bg-green-50 dark:bg-green-500/15', fg: 'text-green-600 dark:text-green-300' },
+  { name: 'ESP32 / C++', abbr: 'IoT', bg: 'bg-indigo-50 dark:bg-indigo-500/15', fg: 'text-indigo-600 dark:text-indigo-300' },
+  { name: 'Git & SQL', abbr: 'Git', bg: 'bg-rose-50 dark:bg-rose-500/15', fg: 'text-rose-600 dark:text-rose-300' },
+];
+
+export const HOBBY_STORIES = [
   {
-    src: '/img/code1.jpeg',
-    file: 'code1.jpeg',
-    caption: 'aku, vscode, dan firefox',
-    title: 'Aku, VS Code, dan Firefox',
-    desc: 'Coding session harian bareng VS Code dan Firefox.',
-    cat: 'code',
+    emoji: '🎹',
+    title: 'Playing Music',
+    tint: 'bg-rose-50/70 dark:bg-rose-500/10 border-rose-200/70 dark:border-rose-400/20',
+    body: 'Berawal dari nekat beli piano 1 jutaan, gw latihan tiap hari sampai bisa tau banyak chord, sinkron main dua tangan, dan hafal berbagai lagu. Koding melatih logika, musik menjaga rasa.',
   },
   {
-    src: '/img/code2.jpg',
-    file: 'code2.jpg',
-    caption: 'ngoding di temenin cucunguk',
-    title: 'Ngoding Ditemenin Cucunguk',
-    desc: 'Sesi ngulik proyek web tengah malam bareng tamu tak diundang.',
-    cat: 'code',
+    emoji: '🔧',
+    title: 'Electronic Enthusiast',
+    tint: 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-200/70 dark:border-amber-400/20',
+    body: 'Suka ngulik gimana hardware ngejalanin program — mulai dari bongkar/benerin HP & laptop, flashing mode EDL, smart room ESP32, sampai nyolder speaker, PSU, dan proyektor.',
   },
   {
-    src: '/img/code3.jpg',
-    file: 'code3.jpg',
-    caption: 'claudeai the best',
-    title: 'Pair Programming Session',
-    desc: 'Debugging, eksperimen fitur baru, dan iterasi cepat.',
-    cat: 'code',
+    emoji: '💻',
+    title: 'Web & Tool Making',
+    tint: 'bg-indigo-50/70 dark:bg-indigo-500/10 border-indigo-200/70 dark:border-indigo-400/20',
+    body: 'Awalnya nggak kenal koding sebelum masuk SMK RPL, belajar sendiri tiap malam, eh malah kejauhan sampai bikin E-Learniz, web OSIS, POS kedai, dan tools.nimi.my.id.',
+  },
+];
+
+export const LAB_NOTES: LabNote[] = [
+  {
+    id: 'zero-server-tools',
+    date: 'Des 2026',
+    tag: 'Web Tools',
+    readTime: '2 mnt baca',
+    title: 'Kenapa gw pindahin semua tools harian ke browser tanpa server',
+    excerpt:
+      'Capek sama web converter penuh iklan pop-up dan limit? Browser modern ternyata udah cukup kencang buat olah audio, gambar, PDF, & P2P langsung lokal.',
+    paragraphs: [
+      'Hampir tiap minggu pasti ada momen butuh potong lagu sebentar, gabungin foto tugas jadi PDF, kompres gambar biar enteng, atau kirim file dari HP ke laptop. Masalahnya, kebanyakan situs gratisan sekarang penuh iklan pop-up dan file kita harus di-upload ke server orang.',
+      'Dari situ kepikiran: Web Audio API bisa potong audio dalam milidetik, Canvas bisa kompres puluhan gambar sekaligus, pdf-lib bisa rakit dokumen PDF offline, dan WebRTC bisa kirim file langsung peer-to-peer lewat Wi-Fi.',
+      'Jadilah tools.nimi.my.id — nol biaya server pemrosesan, bebas iklan, dan 100% privasi terjaga karena file nggak pernah keluar dari perangkat sendiri.',
+    ],
   },
   {
-    src: '/img/music.jpeg',
-    file: 'music.jpeg',
-    caption: 'pyano',
-    title: 'Pyano Session',
-    desc: 'Latihan harian sinkronisasi tangan kiri dan kanan.',
-    cat: 'music',
+    id: 'hardware-curiosity',
+    date: 'Nov 2026',
+    tag: 'Hardware',
+    readTime: '2 mnt baca',
+    title: 'Merusak untuk mengerti: bongkar laptop, EDL & ESP32',
+    excerpt:
+      'Nulis kode di layar itu asik, tapi paham gimana jalur sirkuit dan komponen fisik ngejalanin program itu rasanya beda lagi.',
+    paragraphs: [
+      'Kadang rasa penasaran nggak cukup dijawab lewat video tutorial — harus pegang obeng, buka casing, dan lihat langsung komponen di dalamnya.',
+      'Mulai dari ganti thermal paste laptop, nyolder modul speaker & power supply, nge-flash HP lewat mode EDL, sampai merakit otomasi kamar pakai ESP32.',
+      'Sesekali ada barang yang jadi korban eksperimen, tapi kebiasaan mendiagnosis dari akarnya itu justru kebawa juga waktu nyari bug aneh di kodingan.',
+    ],
   },
   {
-    src: '/img/music3.jpg',
-    file: 'music3.jpg',
-    caption: 'miaw piano',
-    title: 'Miaw Piano',
-    desc: 'Sesi latihan santai, earphone in, dunia luar off.',
-    cat: 'music',
-  },
-  {
-    src: '/img/music2.jpeg',
-    file: 'music2.jpeg',
-    caption: 'bongkar pyano',
-    title: 'Bongkar Pyano',
-    desc: 'Bukan cuma dimainin—pianonya pun ikut dibongkar buat lihat dalemannya.',
-    cat: 'music',
-  },
-  {
-    src: '/img/tech1.jpg',
-    file: 'tech1.jpg',
-    caption: 'bongkar laptop',
-    title: 'Bongkar Laptop',
-    desc: 'Teardown laptop, bersihin debu, cek thermal & jalur sirkuit.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/tech2.jpg',
-    file: 'tech2.jpg',
-    caption: 'nyoba microcontroller',
-    title: 'Nyoba Microcontroller',
-    desc: 'Rakit, uji rangkaian, benerin, ulangi.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/tech3.jpg',
-    file: 'tech3.jpg',
-    caption: 'bass booster cenah',
-    title: 'Bass Booster Cenah',
-    desc: 'Eksperimen rangkaian audio & proyek elektronika DIY.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/tech4.jpg',
-    file: 'tech4.jpg',
-    caption: 'rakit speaker',
-    title: 'Rakit Speaker',
-    desc: 'Nyolder modul power, ampli mini, dan komponen audio.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/tech5.jpg',
-    file: 'tech5.jpg',
-    caption: 'flash hape',
-    title: 'Flash Hape',
-    desc: 'Flashing ROM, mode EDL, dan ngulik sistem smartphone.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/tech6.jpg',
-    file: 'tech6.jpg',
-    caption: 'benerin hp samwan',
-    title: 'Benerin HP Samwan',
-    desc: 'Bantuin benerin perangkat keras dan software HP teman.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/tech7.jpg',
-    file: 'tech7.jpg',
-    caption: 'bongkar proyektor',
-    title: 'Bongkar Proyektor',
-    desc: 'Sampai proyektor pun nggak selamat dari obeng.',
-    cat: 'tech',
-  },
-  {
-    src: '/img/random4.jpg',
-    file: 'random4.jpg',
-    caption: 'miaw',
-    title: 'Miaw',
-    desc: 'Momen random di luar layar koding.',
-    cat: 'random',
-  },
-  {
-    src: '/img/random1.jpeg',
-    file: 'random1.jpeg',
-    caption: 'ukas hutaj uka',
-    title: 'Ukas Hutaj Uka',
-    desc: 'Kadang yang random itu yang paling berkesan.',
-    cat: 'random',
-  },
-  {
-    src: '/img/random3.jpg',
-    file: 'random3.jpg',
-    caption: 'miau',
-    title: 'Miau',
-    desc: 'Arsip momen random harian.',
-    cat: 'random',
+    id: 'piano-and-code',
+    date: 'Okt 2026',
+    tag: 'Musik',
+    readTime: '2 mnt baca',
+    title: 'Dari nekat beli piano 1 jutaan sampai sinkron dua tangan',
+    excerpt:
+      'Belajar piano otodidak ternyata mirip banget sama belajar pemrograman: sama-sama soal pola, konsistensi, dan sabar di awal.',
+    paragraphs: [
+      'Awalnya cuma nekat nabung buat beli piano 1 jutaan tanpa les formal. Minggu-minggu pertama tangan kiri dan kanan rasanya jalan sendiri-sendiri.',
+      'Kuncinya ternyata latihan rutin tiap hari walau sebentar. Lama-lama progresi chord kebaca di kepala, telinga mulai peka nebak nada, dan dua tangan akhirnya bisa kompak.',
+      'Sampai sekarang, kalau lagi buntu ngadepin error di editor kode, pindah 15 menit ke tuts piano hampir selalu bikin pikiran segar lagi.',
+    ],
   },
 ];
 
