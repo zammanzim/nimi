@@ -41,34 +41,111 @@ export const TYPED_ROLES = [
 ];
 
 export const HERO_MOODS = [
-  { emoji: '✨', text: 'Ready to Build & Explore', pillBg: 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-400/25' },
-  { emoji: '🎹', text: 'Lagi ngulik chord piano', pillBg: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-400/25' },
-  { emoji: '🔧', text: 'Lagi oprek meja solder & ESP32', pillBg: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200/70 dark:border-amber-400/25' },
-  { emoji: '🧰', text: 'Nambahin fitur di tools.nimi.my.id', pillBg: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-400/25' },
-];
-
-export const BIODATA_PILLS = [
-  { label: 'Asal', value: 'Cipatat, Bandung Barat' },
-  { label: 'Lahir', value: '13 Juli 2010' },
-  { label: 'Sekolah', value: 'SMK Taruna Harapan 1 Cipatat (XI RPL)' },
-  { label: 'Minat', value: 'Web • Hardware • Piano' },
-];
-
-export const JOURNEY_STEPS = [
   {
-    year: '2026',
-    title: 'Ekosistem nimi.my.id + tools.nimi.my.id',
-    desc: 'Misahin web personal santai di domain utama dan ngerilis suite 6+ utility tools 100% lokal di subdomain sendiri.',
+    emoji: '✨',
+    text: 'Ready to Build & Explore',
+    pillBg:
+      'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-400/25',
   },
   {
-    year: '2025',
-    title: 'Sistem Nyata Sekolah & UMKM',
-    desc: 'Bikin E-Learniz v3 di Cloudflare Workers, web PWA OSIS Tarpan One, sistem POS + monitor dapur Teras Mbun, dan WA-Bot kelas.',
+    emoji: '🎹',
+    text: 'Lagi ngulik chord piano',
+    pillBg:
+      'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-400/25',
   },
   {
-    year: '2024',
-    title: 'Awal Kenal Koding → Malah Kejauhan',
-    desc: 'Masuk SMK RPL dari nol, belajar otodidak tiap malam, lalu ngajak & nge-host portofolio 30+ teman sekelas di StudentsWeb.',
+    emoji: '🔧',
+    text: 'Lagi oprek meja solder & ESP32',
+    pillBg:
+      'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200/70 dark:border-amber-400/25',
+  },
+  {
+    emoji: '🧰',
+    text: 'Nambahin fitur di tools.nimi.my.id',
+    pillBg:
+      'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-400/25',
+  },
+];
+
+export const FULL_BIODATA = [
+  { label: 'Nama Lengkap', value: 'Nizam Fhamer Arafli' },
+  { label: 'Panggilan', value: 'Zim / Zam (@zammanzim)' },
+  { label: 'Tempat, Tanggal Lahir', value: 'Bandung Barat, 13 Juli 2010' },
+  { label: 'Alamat', value: 'Kampung Sekip, Cipatat, Bandung Barat' },
+  { label: 'Sekolah', value: 'SMK Taruna Harapan 1 Cipatat' },
+  { label: 'Jurusan', value: 'XI — Rekayasa Perangkat Lunak (RPL)' },
+  { label: 'Cita-Cita', value: 'Programmer • Teknisi • Musisi' },
+  { label: 'Hobi', value: 'Main piano, bongkar elektronik, ngoding web & tools' },
+];
+
+export const MONTHLY_JOURNEY = [
+  {
+    month: 'Des 2026',
+    text: 'Rilis tools.nimi.my.id, upgrade E-Learniz v4 & WA-Bot v2, oprek ESP32 & MusicPlayer, plus rombak total nimi.my.id.',
+  },
+  {
+    month: 'Nov 2026',
+    text: 'Bangun E-Learniz v3 (Workers + D1), WA Clone, Casio UI, TokoMakanan, MyTabungan, dan web personal awal.',
+  },
+  {
+    month: 'Okt 2026',
+    text: 'Hosting 30+ web teman kelas di StudentsWeb, rilis E-Learniz v2, dan mulai bikin Teras Mbun POS.',
+  },
+  {
+    month: 'Sep 2026',
+    text: 'Rakit Class WA-Bot multi-device (Baileys) + asisten AI santai @nizamai buat grup kelas.',
+  },
+  {
+    month: 'Agu 2026',
+    text: 'Mulai bangun portal PWA resmi OSIS Tarpan One dan Digital Match Scoreboard class-meeting.',
+  },
+  {
+    month: 'Jul 2026',
+    text: 'Masuk kelas XI RPL — rutin latihan piano 2 tangan & ngulik ulang fundamental web modern.',
+  },
+  {
+    month: 'Jun 2026',
+    text: 'Fokus meja solder: bongkar laptop, flashing HP mode EDL, sampai rakit modul speaker & audio DIY.',
+  },
+  {
+    month: 'Des 2025',
+    text: 'Rilis portal latihan soal Exam & Kisi-Kisi berbasis Supabase tanpa login ribet untuk siswa sekolah.',
+  },
+];
+
+export const WORKBENCH_GEAR = [
+  {
+    title: 'Software & Cloud',
+    emoji: '💻',
+    tint: 'bg-indigo-50/70 dark:bg-indigo-500/10 border-indigo-200/70 dark:border-indigo-400/20',
+    items: [
+      'VS Code, Git CLI & PowerShell',
+      'React, TypeScript, Vite & Tailwind CSS',
+      'Cloudflare Workers, D1 SQLite & R2',
+      'Supabase & Node.js (Baileys Bot)',
+    ],
+  },
+  {
+    title: 'Hardware & Solder',
+    emoji: '🔧',
+    tint: 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-200/70 dark:border-amber-400/20',
+    items: [
+      'Teardown laptop, repaste & cek jalur daya',
+      'Flashing HP mode EDL & custom recovery',
+      'ESP32 & Arduino C++ (smart room IoT)',
+      'Solder modul audio, speaker & PSU',
+    ],
+  },
+  {
+    title: 'Musik & Piano',
+    emoji: '🎹',
+    tint: 'bg-rose-50/70 dark:bg-rose-500/10 border-rose-200/70 dark:border-rose-400/20',
+    items: [
+      'Keyboard piano belajar otodidak harian',
+      'Sinkronisasi tangan kiri & kanan',
+      'Ear training & eksplorasi progresi chord',
+      'Penyeimbang kepala saat buntu debugging',
+    ],
   },
 ];
 
@@ -107,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'LMS modern yang dibangun ulang untuk kecepatan maksimal di jaringan edge — mendukung pindah kelas dinamis, kuis interaktif, dan rekap nilai otomatis.',
     overview:
-      'E-Learniz terus gw kembangkan dari versi draft, v2, sampai v3 karena pengen platform belajar sekolah yang nggak lemot dan enak dibuka dari HP. Menggunakan Cloudflare Workers dan SQLite D1 agar respons tetap instan.',
+      'E-Learniz terus gw kembangkan dari versi draft, v2, v3, hingga v4 karena pengen platform belajar sekolah yang nggak lemot dan enak dibuka dari HP. Menggunakan Cloudflare Workers dan SQLite D1 agar respons tetap instan.',
     features: [
       'Multi-role akses: Siswa, Pengurus Kelas, Admin, dan mode tamu read-only.',
       'Dynamic Class Switcher untuk berpindah ruang kelas tanpa ribet.',
@@ -165,7 +242,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'class-wa-bot',
-    year: '2025',
+    year: '2026',
     name: 'Class WA-Bot & @nizamai',
     category: 'Automation & AI Bot',
     tagline: 'Bot WhatsApp multi-device kelas lengkap dengan asisten AI santai',
@@ -186,7 +263,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: 'studentsweb-ecosystem',
-    year: '2025',
+    year: '2026',
     name: 'StudentsWeb & Portal Ujian',
     category: 'Community Ecosystem',
     tagline: 'Hosting portofolio 30+ teman sekelas RPL & platform latihan ASTS',

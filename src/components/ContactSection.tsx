@@ -104,7 +104,10 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-10">
+    <section
+      id="contact"
+      className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-[var(--border)] space-y-10"
+    >
       {/* Centered Header (ekizr.com pattern) */}
       <div className="text-center max-w-2xl mx-auto space-y-2.5">
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-sky-500 to-teal-500 dark:from-indigo-400 dark:via-sky-400 dark:to-teal-300 bg-clip-text text-transparent">

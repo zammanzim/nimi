@@ -1,17 +1,17 @@
 import { ArrowUpRight, Camera, Code2, Layers, Sparkles, Wrench } from 'lucide-react';
-import { BIODATA_PILLS, JOURNEY_STEPS } from '../data/portfolio';
+import { FULL_BIODATA, MONTHLY_JOURNEY } from '../data/portfolio';
 
 interface AboutSectionProps {
-  onSelectShowcaseTab: (tabIdx: number) => void;
+  onJumpSection: (id: string) => void;
 }
 
-export function AboutSection({ onSelectShowcaseTab }: AboutSectionProps) {
+export function AboutSection({ onJumpSection }: AboutSectionProps) {
   const statCards = [
     {
       num: '6+',
       label: 'PROJECTS & TOOLS',
       sub: 'Web LMS, POS, Bot WA & 6 utility tools',
-      tabIdx: 0,
+      target: 'projects',
       icon: Code2,
       iconBg: 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300',
     },
@@ -19,7 +19,7 @@ export function AboutSection({ onSelectShowcaseTab }: AboutSectionProps) {
       num: '16',
       label: 'MOMEN GALERI',
       sub: 'Foto asli ngoding, bongkar hardware & piano',
-      tabIdx: 1,
+      target: 'gallery',
       icon: Camera,
       iconBg: 'bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300',
     },
@@ -27,15 +27,18 @@ export function AboutSection({ onSelectShowcaseTab }: AboutSectionProps) {
       num: '30+',
       label: 'WEB KELAS & STACK',
       sub: 'Host 30+ web teman RPL & 12+ tech stack',
-      tabIdx: 3,
+      target: 'skills',
       icon: Layers,
       iconBg: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300',
     },
   ];
 
   return (
-    <section id="about" className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-12">
-      {/* Centered Section Header (ekizr.com signature framing) */}
+    <section
+      id="about"
+      className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 border-t border-[var(--border)] space-y-12"
+    >
+      {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto space-y-2.5">
         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 via-sky-500 to-teal-500 dark:from-indigo-400 dark:via-sky-400 dark:to-teal-300 bg-clip-text text-transparent">
           About Me
@@ -47,44 +50,56 @@ export function AboutSection({ onSelectShowcaseTab }: AboutSectionProps) {
         </p>
       </div>
 
-      {/* Two-Column Story + Journey Card */}
+      {/* Main 2-Column Complete About + Monthly Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Personal Narrative + Quote Callout + Biodata */}
+        {/* Left: Complete Bio + Quote + Full 8-Row Biodata */}
         <div className="lg:col-span-7 space-y-6">
           <div className="space-y-1">
-            <div className="text-base sm:text-lg font-bold text-indigo-600 dark:text-indigo-400">
-              Halo, saya
+            <div className="text-sm sm:text-base font-bold text-indigo-600 dark:text-indigo-400">
+              Kenalan lebih dekat
             </div>
             <h3 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Nizam Fhamer Arafli
             </h3>
           </div>
 
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Pelajar XI RPL di SMK Taruna Harapan 1 Cipatat yang awalnya belum kenal dunia koding
-            sama sekali, lalu belajar otodidak tiap malam—eh malah keterusan sampai ngerakit sistem
-            sekolah, kasir kedai, bot kelas, dan koleksi tools pribadi. Di luar layar, saya suka
-            bongkar perangkat elektronik biar paham cara kerjanya, sekaligus latihan piano tiap
-            hari buat menyeimbangkan logika dan rasa.
-          </p>
+          <div className="space-y-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p>
+              Pelajar XI RPL di SMK Taruna Harapan 1 Cipatat yang awalnya belum kenal dunia koding
+              sama sekali sebelum masuk SMK. Gara-gara penasaran gimana sistem bekerja dari dalam,
+              akhirnya belajar otodidak tiap malam—eh malah keterusan sampai ngerakit platform
+              belajar sekolah, web resmi OSIS, sistem kasir kedai, bot kelas, dan suite tools
+              pribadi.
+            </p>
+            <p>
+              Di luar layar editor, gw juga doyan ngulik hardware: bongkar laptop, benerin &amp;
+              flashing HP, nyolder modul audio/speaker, mainin ESP32, plus latihan piano otodidak
+              tiap hari biar otak kiri sama kanan tetap seimbang.
+            </p>
+          </div>
 
-          {/* Gentle Quote Callout (inspired by ekizr.com's quote card) */}
+          {/* Gentle Quote Callout */}
           <div className="rounded-2xl p-4 sm:p-5 bg-indigo-50/70 dark:bg-indigo-500/10 border border-indigo-200/70 dark:border-indigo-400/20">
             <p className="text-xs sm:text-sm italic font-medium text-indigo-950 dark:text-indigo-200 leading-relaxed">
               &ldquo;Koding melatih logika, piano mengasah rasa, solder menghidupkan mesin.&rdquo;
             </p>
           </div>
 
-          {/* Clean Biodata Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {BIODATA_PILLS.map((b) => (
-              <div key={b.label} className="gp-card rounded-2xl px-4 py-3">
-                <div className="text-[11px] font-mono-code text-slate-400">{b.label}</div>
-                <div className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 mt-0.5">
-                  {b.value}
+          {/* Complete 8-Item Biodata Card */}
+          <div className="gp-card rounded-[28px] p-5 sm:p-6 space-y-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Biodata Lengkap
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {FULL_BIODATA.map((item) => (
+                <div key={item.label} className="gp-soft rounded-2xl px-4 py-3">
+                  <div className="text-[11px] font-mono-code text-slate-400">{item.label}</div>
+                  <div className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 mt-0.5 leading-snug">
+                    {item.value}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -97,53 +112,44 @@ export function AboutSection({ onSelectShowcaseTab }: AboutSectionProps) {
               <ArrowUpRight className="w-4 h-4" />
             </a>
             <button
-              onClick={() => onSelectShowcaseTab(0)}
+              onClick={() => onJumpSection('hobbies')}
               className="gp-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl gp-card text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold cursor-pointer"
             >
-              <span>Jelajahi Karya</span>
+              <span>Lanjut ke Hobi &amp; Piano ↓</span>
             </button>
           </div>
         </div>
 
-        {/* Right: Soft Circular Portrait + Perjalanan Singkat Card */}
-        <div className="lg:col-span-5 space-y-5">
+        {/* Right: Concise Monthly Journey Log (Per Bulan!) */}
+        <div className="lg:col-span-5">
           <div className="gp-card rounded-[28px] p-6 space-y-5">
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-indigo-400 via-sky-400 to-rose-300 shrink-0">
-                <img
-                  src="/img/a1.jpg"
-                  alt="Nizam"
-                  className="w-full h-full rounded-full object-cover border-2 border-white dark:border-slate-900"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = '/img/random4.jpg';
-                  }}
-                />
-              </div>
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="font-hand text-xl font-bold text-indigo-600 dark:text-indigo-400 leading-none">
-                  perjalanan singkat ✦
+                  jejak per bulan ✦
                 </div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white mt-1">
-                  2024 → 2026
-                </div>
-                <div className="text-xs text-slate-500">Dari nol sampai punya ekosistem sendiri</div>
+                <h4 className="text-base font-extrabold text-slate-900 dark:text-white mt-1">
+                  Log Perjalanan Singkat
+                </h4>
               </div>
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold">
+                {MONTHLY_JOURNEY.length} entri
+              </span>
             </div>
 
-            <div className="space-y-4 border-l-2 border-indigo-200 dark:border-indigo-500/30 ml-2.5 pl-5">
-              {JOURNEY_STEPS.map((step) => (
-                <div key={step.year} className="relative space-y-1">
-                  <span className="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-indigo-500 ring-4 ring-[var(--surface)]" />
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono-code text-xs font-bold text-indigo-600 dark:text-indigo-400">
-                      {step.year}
-                    </span>
-                    <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                      {step.title}
-                    </span>
+            <div className="space-y-4 border-l-2 border-indigo-200 dark:border-indigo-500/30 ml-2 pl-5">
+              {MONTHLY_JOURNEY.map((entry, idx) => (
+                <div key={entry.month} className="relative space-y-1">
+                  <span
+                    className={`absolute -left-[27px] top-1 w-3 h-3 rounded-full ring-4 ring-[var(--surface)] ${
+                      idx === 0 ? 'bg-indigo-500' : 'bg-sky-400 dark:bg-indigo-400/70'
+                    }`}
+                  />
+                  <div className="font-mono-code text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    {entry.month}
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {step.desc}
+                  <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {entry.text}
                   </p>
                 </div>
               ))}
@@ -152,14 +158,14 @@ export function AboutSection({ onSelectShowcaseTab }: AboutSectionProps) {
         </div>
       </div>
 
-      {/* Bottom Row — 3 Big Clickable Bento Stat Cards (ekizr.com signature!) */}
+      {/* Bottom 3 Clickable Jump Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
             <button
               key={card.label}
-              onClick={() => onSelectShowcaseTab(card.tabIdx)}
+              onClick={() => onJumpSection(card.target)}
               className="gp-card-hover rounded-3xl p-6 text-left flex flex-col justify-between gap-5 group cursor-pointer"
             >
               <div className="flex items-center justify-between">

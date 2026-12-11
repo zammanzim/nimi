@@ -11,7 +11,10 @@ interface NavbarProps {
 const SECTIONS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'showcase', label: 'Showcase' },
+  { id: 'hobbies', label: 'Hobi' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'gallery', label: 'Galeri' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -73,8 +76,8 @@ export function Navbar({
             </span>
           </button>
 
-          {/* Desktop Section Nav with Smooth Active Underline (ekizr.com pattern) */}
-          <nav className="hidden md:flex items-center gap-7">
+          {/* Desktop Section Nav with Smooth Active Underline */}
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6">
             {SECTIONS.map((sec) => {
               const active = !isDetailPage && activeSection === sec.id;
               return (

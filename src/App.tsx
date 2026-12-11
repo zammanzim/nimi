@@ -5,7 +5,12 @@ import { useSiteRoute } from './hooks/useHubRouter';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { ShowcaseSection } from './components/ShowcaseSection';
+import {
+  GallerySection,
+  HobbiesSection,
+  ProjectsSection,
+  SkillsNotesSection,
+} from './components/ShowcaseSection';
 import { ContactSection } from './components/ContactSection';
 import { ProjectDetailPage } from './components/ProjectDetailPage';
 import { PROJECTS } from './data/portfolio';
@@ -14,7 +19,6 @@ import type { GalleryItem, LabNote } from './data/portfolio';
 export default function App() {
   const { projectSlug, navigate } = useSiteRoute();
   const [activeSection, setActiveSection] = useState('home');
-  const [showcaseTab, setShowcaseTab] = useState(0);
   const [activePhoto, setActivePhoto] = useState<GalleryItem | null>(null);
   const [activeNote, setActiveNote] = useState<LabNote | null>(null);
 
@@ -25,7 +29,7 @@ export default function App() {
   // Lightweight scroll-spy for navbar underline
   useEffect(() => {
     if (detailProject) return;
-    const ids = ['home', 'about', 'showcase', 'contact'];
+    const ids = ['home', 'about', 'hobbies', 'projects', 'skills', 'gallery', 'contact'];
     const onScroll = () => {
       const y = window.scrollY + 180;
       for (let i = ids.length - 1; i >= 0; i--) {
@@ -52,11 +56,6 @@ export default function App() {
     }
   };
 
-  const jumpToShowcaseTab = (tabIdx = 0) => {
-    setShowcaseTab(tabIdx);
-    jumpToSection('showcase');
-  };
-
   return (
     <div className="min-h-screen gentle-canvas flex flex-col">
       <Navbar
@@ -76,24 +75,18 @@ export default function App() {
             onBack={() => {
               navigate('/');
               setTimeout(() => {
-                document.getElementById('showcase')?.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
               }, 80);
             }}
           />
         ) : (
           <>
-            <HeroSection
-              onJumpShowcase={jumpToShowcaseTab}
-              onJumpContact={() => jumpToSection('contact')}
-            />
-            <AboutSection onSelectShowcaseTab={jumpToShowcaseTab} />
-            <ShowcaseSection
-              activeTab={showcaseTab}
-              setActiveTab={setShowcaseTab}
-              onOpenProject={(slug) => navigate(`/project/${slug}`)}
-              onSelectPhoto={setActivePhoto}
-              onSelectNote={setActiveNote}
-            />
+            <HeroSection onJumpSection={jumpToSection} />
+            <AboutSection onJumpSection={jumpToSection} />
+            <HobbiesSection />
+            <ProjectsSection onOpenProject={(slug) => navigate(`/project/${slug}`)} />
+            <SkillsNotesSection onSelectNote={setActiveNote} />
+            <GallerySection onSelectPhoto={setActivePhoto} />
             <ContactSection />
           </>
         )}
