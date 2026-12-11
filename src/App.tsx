@@ -2,51 +2,87 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, X } from 'lucide-react';
 import { useHubRouter } from './hooks/useHubRouter';
-import { SidebarShell } from './components/SidebarShell';
+import { Navbar } from './components/Navbar';
 import { HomeView } from './views/HomeView';
-import {
-  AboutView,
-  ContactView,
-  DashboardView,
-  LabView,
-  NotesView,
-  ProjectsView,
-} from './views/SubViews';
-import type { CURATED_PHOTOS, EditorialProject, LabNote } from './data/portfolio';
+import { ContactView, GalleryView, ProfileView, ProjectsView } from './views/PagesViews';
+import type { GalleryItem, ProjectItem } from './data/portfolio';
 
 export default function App() {
   const { route, navigate } = useHubRouter();
-  const [selectedProject, setSelectedProject] = useState<EditorialProject | null>(null);
-  const [selectedNote, setSelectedNote] = useState<LabNote | null>(null);
-  const [activePhoto, setActivePhoto] = useState<(typeof CURATED_PHOTOS)[number] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [activePhoto, setActivePhoto] = useState<GalleryItem | null>(null);
 
   return (
-    <SidebarShell route={route} navigate={navigate}>
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={route}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {route === '/' && (
-            <HomeView
-              navigate={navigate}
-              onSelectProject={setSelectedProject}
-              onSelectNote={setSelectedNote}
-            />
-          )}
-          {route === '/about' && <AboutView />}
-          {route === '/projects' && <ProjectsView onSelectProject={setSelectedProject} />}
-          {route === '/dashboard' && <DashboardView />}
-          {route === '/lab' && <LabView onSelectPhoto={setActivePhoto} />}
-          {route === '/notes' && <NotesView onSelectNote={setSelectedNote} />}
-          {route === '/contact' && <ContactView />}
-        </motion.div>
-      </AnimatePresence>
+    <div className="min-h-screen tech-grid-bg flex flex-col">
+      <Navbar route={route} navigate={navigate} />
 
-      {/* Modal 1: Project Architecture Detail */}
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={route}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {route === '/' && <HomeView navigate={navigate} onSelectProject={setSelectedProject} />}
+            {route === '/profile' && <ProfileView />}
+            {route === '/projects' && <ProjectsView onSelectProject={setSelectedProject} />}
+            {route === '/gallery' && <GalleryView onSelectPhoto={setActivePhoto} />}
+            {route === '/contact' && <ContactView />}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      {/* Clean Signature Footer */}
+      <footer className="border-t border-[var(--border)] bg-[var(--surface)]/70">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-code text-xs text-slate-500">
+          <p>
+            © 2026 <span className="text-teal-600 dark:text-teal-400 font-bold">Nizam</span> —
+            nimi.my.id
+          </p>
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              onClick={() => navigate('/')}
+              className="hover:text-teal-500 transition-colors cursor-pointer"
+            >
+              Home
+            </button>
+            <button
+              onClick={() => navigate('/profile')}
+              className="hover:text-teal-500 transition-colors cursor-pointer"
+            >
+              Profile
+            </button>
+            <button
+              onClick={() => navigate('/projects')}
+              className="hover:text-teal-500 transition-colors cursor-pointer"
+            >
+              Projects
+            </button>
+            <button
+              onClick={() => navigate('/gallery')}
+              className="hover:text-teal-500 transition-colors cursor-pointer"
+            >
+              Gallery
+            </button>
+            <button
+              onClick={() => navigate('/contact')}
+              className="hover:text-teal-500 transition-colors cursor-pointer"
+            >
+              Contact
+            </button>
+            <a
+              href="https://tools.nimi.my.id"
+              className="text-teal-600 dark:text-teal-400 hover:underline"
+            >
+              tools.nimi.my.id ↗
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      {/* Project Detail Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -55,7 +91,7 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -63,38 +99,40 @@ export default function App() {
               exit={{ opacity: 0, scale: 0.97, y: 6 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-lg w-full bento-card rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl"
+              className="max-w-lg w-full v2-card rounded-2xl p-6 sm:p-7 space-y-5 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs font-mono-code text-amber-600 dark:text-amber-400">
+                  <div className="font-mono-code text-xs text-teal-600 dark:text-teal-400">
                     {selectedProject.year} • {selectedProject.role}
                   </div>
-                  <h3 className="text-2xl font-bold mt-1">{selectedProject.name}</h3>
+                  <h3 className="font-display text-2xl font-extrabold text-slate-900 dark:text-white mt-1">
+                    {selectedProject.name}
+                  </h3>
                 </div>
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="p-2 rounded-full bento-subtle text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
+                  className="p-2 rounded-lg v2-subtle text-slate-400 hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {selectedProject.details}
               </p>
 
               <div className="space-y-2">
-                <div className="text-[11px] font-mono-code uppercase tracking-wider text-zinc-500">
-                  Poin Utama
+                <div className="font-mono-code text-[11px] uppercase text-slate-500">
+                  // highlights
                 </div>
                 <ul className="space-y-2">
                   {selectedProject.highlights.map((h) => (
                     <li
                       key={h}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300"
+                      className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
                     >
-                      <Check className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -106,7 +144,7 @@ export default function App() {
                   {selectedProject.stack.map((t) => (
                     <span
                       key={t}
-                      className="text-[11px] font-mono-code px-2.5 py-0.5 rounded-full bento-subtle text-zinc-600 dark:text-zinc-300"
+                      className="font-mono-code text-[10px] px-2.5 py-0.5 v2-subtle text-slate-600 dark:text-slate-300"
                     >
                       {t}
                     </span>
@@ -116,9 +154,11 @@ export default function App() {
                 {selectedProject.href && (
                   <a
                     href={selectedProject.href}
-                    className="inline-flex items-center gap-1 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 px-4 py-2 text-xs font-semibold hover:opacity-90"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-chamfer bg-teal-500 hover:bg-teal-400 text-slate-950 font-mono-code text-xs font-bold px-4 py-2 inline-flex items-center gap-1"
                   >
-                    <span>Buka {selectedProject.hrefLabel}</span>
+                    <span>{selectedProject.hrefLabel}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -128,53 +168,7 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Modal 2: Lab Note Reader */}
-      <AnimatePresence>
-        {selectedNote && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            onClick={() => setSelectedNote(null)}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
-          >
-            <motion.article
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 6 }}
-              transition={{ duration: 0.18 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-xl w-full max-h-[82vh] overflow-y-auto bento-card rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="text-xs font-mono-code text-amber-600 dark:text-amber-400">
-                    {selectedNote.tag} • {selectedNote.date} • {selectedNote.readTime}
-                  </div>
-                  <h3 className="font-editorial text-2xl sm:text-3xl leading-tight">
-                    {selectedNote.title}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setSelectedNote(null)}
-                  className="p-2 rounded-full bento-subtle text-zinc-500 hover:text-zinc-900 dark:hover:text-white shrink-0 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="space-y-4 text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed pt-2 border-t border-[var(--border)]">
-                {selectedNote.paragraphs.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </motion.article>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Modal 3: Photo Lightbox */}
+      {/* Gallery Lightbox Modal */}
       <AnimatePresence>
         {activePhoto && (
           <motion.div
@@ -183,7 +177,7 @@ export default function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => setActivePhoto(null)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -191,31 +185,34 @@ export default function App() {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-2xl w-full bento-card rounded-2xl overflow-hidden shadow-2xl"
+              className="max-w-2xl w-full v2-card overflow-hidden shadow-2xl"
             >
               <img
                 src={activePhoto.src}
                 alt={activePhoto.caption}
-                className="w-full max-h-[72vh] object-cover"
+                className="w-full max-h-[72vh] object-contain bg-black"
               />
-              <div className="px-5 py-4 flex items-center justify-between gap-4">
+              <div className="px-5 py-4 border-t border-[var(--border)] flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs font-mono-code text-amber-600 dark:text-amber-400">
-                    {activePhoto.tag}
+                  <div className="font-mono-code text-xs text-teal-500 dark:text-teal-400">
+                    // {activePhoto.file}
                   </div>
-                  <div className="text-sm mt-0.5">{activePhoto.caption}</div>
+                  <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">
+                    {activePhoto.caption}
+                  </div>
+                  <div className="text-xs text-slate-500 mt-0.5">{activePhoto.desc}</div>
                 </div>
                 <button
                   onClick={() => setActivePhoto(null)}
-                  className="p-2 rounded-full bento-subtle text-zinc-500 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
+                  className="font-mono-code text-xs px-3 py-1.5 border border-[var(--border)] text-slate-400 hover:border-teal-500 hover:text-teal-400 cursor-pointer shrink-0"
                 >
-                  <X className="w-4 h-4" />
+                  ✕ Tutup
                 </button>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-    </SidebarShell>
+    </div>
   );
 }
